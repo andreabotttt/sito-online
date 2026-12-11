@@ -113,11 +113,12 @@ nav a[aria-current=page]{color:#000;font-weight:600}
 #v0{opacity:1}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .9s}.is3d canvas{display:block}.is3d canvas.ready{opacity:1}.is3d .views,.is3d .lbl{display:none}
 .lbl{position:absolute;left:0;top:0;width:100px;height:auto;will-change:transform;pointer-events:none}
-.cap{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);text-align:center;color:#f5f5f7;padding:0 20px;opacity:0;will-change:opacity,transform;pointer-events:none}
-.cap h1{font-size:clamp(52px,9vw,128px);font-weight:800;letter-spacing:-.045em}
-.cap p{color:#a1a1a6;font-size:clamp(17px,1.6vw,21px);margin:12px auto 0;max-width:40ch}
+.cap{position:absolute;right:max(6vw,24px);top:50%;translate:0 -50%;width:min(38vw,500px);text-align:left;color:#f5f5f7;opacity:0;will-change:opacity,transform;pointer-events:none}
+.cap h1{font-size:clamp(48px,6.4vw,104px);font-weight:800;letter-spacing:-.045em}
+.cap p{color:#a1a1a6;font-size:clamp(17px,1.6vw,21px);margin:12px 0 0;max-width:34ch}@media(max-width:820px){.cap p{margin-inline:auto}}
+.cap .sub{color:#f5f5f7;font-size:clamp(18px,1.8vw,22px);font-weight:600;margin-top:14px}.cap .en{font-style:italic;margin-top:6px}.cap .date{font-weight:500;color:#86868b;margin-left:10px;padding-left:12px;border-left:1px solid #3a3a3c}
 .cap .pbtn{background:#f5f5f7;color:#111;border-color:#f5f5f7;margin-top:22px}
-@media(max-width:820px){.views{top:44%;height:min(74svh,calc(100vw * 1.3))}}
+@media(max-width:820px){.views{top:44%;height:min(74svh,calc(100vw * 1.3))}.cap{right:0;left:0;top:auto;bottom:clamp(28px,7vh,72px);translate:none;width:auto;text-align:center;padding:0 20px}.cap h1{font-size:clamp(52px,14vw,96px)}}
 </style>
 <section id="hero" aria-label="Introduzione">
   <div class="stage" id="stage">
@@ -128,7 +129,7 @@ nav a[aria-current=page]{color:#000;font-weight:600}
     </div>
     <canvas id="gl" role="img" aria-label="Blazer nero in 3D che ruota dal retro al fronte; un'etichetta bianca si posa nel colletto"></canvas>
     <img class="lbl" id="lbl" src="label.webp" alt="">
-    <div class="cap" id="c3"><h1>Blank Label</h1><p>Archivio di moda · abbigliamento, scarpe e borse.</p><a class="pbtn" href="#prodotti">Esplora l'archivio</a></div>
+    <div class="cap" id="c3"><h1>Blank Label</h1><p class="sub">Archivio di moda <span class="date">22/04</span></p><p class="en">The label is blank. The garment speaks.</p><a class="pbtn" href="#prodotti">Esplora l'archivio</a></div>
   </div>
 </section>
 
@@ -156,8 +157,13 @@ nav a[aria-current=page]{color:#000;font-weight:600}
   <p class="sub">Tre impegni che valgono per ogni ordine.</p>
   <div class="steps">
     <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><rect x="6" y="12" width="32" height="20" rx="2"/><path d="M10 16h3M31 16h3M10 28h3M31 28h3"/></svg><h3>Originalità dei prodotti</h3><p>Ogni capo viene verificato, misurato a mano e fotografato con eventuali segni d'uso ben visibili.</p></div>
-    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><path d="M6 14h22v16H6zM28 19h6l4 5v6H28z"/><circle cx="13" cy="32" r="3"/><circle cx="32" cy="32" r="3"/></svg><h3>Spedizione</h3><p>Testo da completare: corriere, tempi e costi per Italia ed estero.</p></div>
-    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><path d="M12 18a12 12 0 1 1 0 10"/><path d="M8 12v7h7"/></svg><h3>Resi</h3><p>Testo da completare: giorni per il reso e condizioni.</p></div>
+    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><path d="M6 14h22v16H6zM28 19h6l4 5v6H28z"/><circle cx="13" cy="32" r="3"/><circle cx="32" cy="32" r="3"/></svg><h3>Spedizione</h3><p>Spedizione express su ogni ordine, sempre in 24 ore.</p></div>
+    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><path d="M12 18a12 12 0 1 1 0 10"/><path d="M8 12v7h7"/></svg><h3>Resi</h3><p>Reso entro 14 giorni dalla consegna. Il capo deve tornare nelle stesse condizioni in cui è arrivato. Spese di restituzione a carico del cliente, rimborso entro 14 giorni.</p></div>
+  </div>
+  <div class="pill pdark">
+  <div><h3>Ricerca</h3><p>Selezioniamo pezzi da collezioni, stagioni e designer che hanno definito un'epoca, privilegiando qualità costruttiva e rilevanza storica.</p></div>
+  <div><h3>Autenticità</h3><p>Ogni articolo viene verificato prima della messa in vendita e documentato con fotografie dei dettagli che ne attestano l'origine.</p></div>
+  <div><h3>Trasparenza</h3><p>Segni d'uso, interventi e imperfezioni sono sempre dichiarati nella scheda prodotto. Ciò che vedi è ciò che ricevi.</p></div>
   </div>
 </div></section>
 </main>
@@ -172,6 +178,8 @@ nav a[aria-current=page]{color:#000;font-weight:600}
 .tools input,.tools select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 14px}
 .tools input{flex:1 1 220px}.tools select{flex:1 1 140px;max-width:220px}@media(max-width:520px){.tools select{max-width:none}}.tools select[hidden]{display:none}
 .count{color:var(--mute);font-size:14px;margin:0 0 20px}
+.note-end{max-width:70ch;margin:clamp(36px,5vw,64px) auto 0;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+#v-prodotti .tabs{margin-top:24px}
 .tools{margin-bottom:16px}
 .sizes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
 .sizes span{font-size:14px;font-weight:600;margin-right:6px}
@@ -195,7 +203,6 @@ img.ph{width:100%;height:100%;object-fit:cover;display:block;transition:transfor
 </style>
 <section class="band"><div class="wrap">
   <h1 class="ph">Prodotti</h1>
-    <p class="sample" style="max-width:70ch;margin-top:14px">Ogni prodotto che vedi in foto è esattamente quello che riceverai: fotografiamo il capo reale, senza ritocchi. Ti chiediamo di guardare con attenzione tutte le foto e la descrizione, dove segnaliamo eventuali difetti o segni d'uso, se presenti.</p>
   <div class="tabs" role="group" aria-label="Categorie" id="tabs"></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Cerca marchio o capo" aria-label="Cerca">
@@ -204,42 +211,49 @@ img.ph{width:100%;height:100%;object-fit:cover;display:block;transition:transfor
   </div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
+  <p class="sample note-end">Ogni prodotto che vedi in foto è esattamente quello che riceverai: fotografiamo il capo reale, senza ritocchi. Ti chiediamo di guardare con attenzione tutte le foto e la descrizione, dove segnaliamo eventuali difetti o segni d'uso, se presenti.</p>
 </div></section>
 </main>
 
 <!-- ================= CHI SIAMO ================= -->
 <main class="view" id="v-chi-siamo">
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
-.about .pic{aspect-ratio:4/5;display:grid;place-items:center}
-.about .pic img{width:72%;height:auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.16)) drop-shadow(0 1px 2px rgba(0,0,0,.18));transform:rotate(-4deg)}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:stretch}
+.about .intro{background:#fff;color:#111;border:1px solid #ececec;border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 40px 70px -40px rgba(0,0,0,.18);margin-bottom:28px}
+.about .intro .lead{color:#111;margin:0!important}
+.about .pic{position:relative;min-height:420px;display:grid;place-items:center;background:transparent;border-radius:22px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.about .pic:active{cursor:grabbing}
+.about .pic::after{content:"";position:absolute;left:24%;right:24%;bottom:14%;height:6%;background:radial-gradient(closest-side,rgba(0,0,0,.13),transparent);pointer-events:none}
+.about .pic canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.about .pic .lfb{width:72%;height:auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.16));transform:rotate(-4deg)}
+.about .pic.r3d .lfb{display:none}
+.hint3d{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;color:var(--mute);z-index:2;pointer-events:none;transition:opacity .4s}
+.about .pic.used .hint3d{opacity:0}
 .about p{color:var(--mute);margin:0 0 16px;max-width:60ch;font-size:17px}
 .about .lead{font-size:clamp(19px,2vw,22px);color:var(--ink)}
 .pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;border-top:1px solid var(--line);padding-top:36px}
 .pill h3{font-size:22px;margin-bottom:8px}
 .pill p{color:var(--mute);margin:0}
-@media(max-width:800px){.about{grid-template-columns:1fr;gap:8px}.about .pic{aspect-ratio:auto;padding:28px 0 8px}.about .pic img{width:78%}}
+.pdark{margin-top:clamp(40px,5vw,64px);border-top-color:#2a2a2e}.pdark h3{color:#f5f5f7}.pdark p{color:#a1a1a6}
+.abt{margin-bottom:clamp(20px,3vw,32px)}
+@media(max-width:600px){.about{grid-template-columns:1fr;gap:8px}.about .pic{order:-1;min-height:0;aspect-ratio:auto;height:min(80vw,320px)}.hint3d{bottom:8px}.about .intro{margin-bottom:22px}.about p{font-size:16px}}
 </style>
-<section class="band"><div class="wrap about">
+<section class="band"><div class="wrap"><h1 class="ph abt">Chi siamo</h1></div><div class="wrap about">
   <div>
-    <h1 class="ph">Chi siamo</h1>
-    <p class="lead" style="margin-bottom:28px">Blank Label è un archivio di moda in rivendita: capi, scarpe e borse dei marchi che hanno cambiato il modo di vestire.</p>
-    <p>Il nome viene dalla prima etichetta di Maison Margiela: un rettangolo di cotone bianco, completamente vuoto, fissato al capo con quattro punti visibili dall'esterno. Nessun logo, nessuna firma. Contava solo il capo.</p>
-    <p>Partiamo dalla stessa idea. Cerchiamo pezzi con una storia, li controlliamo uno per uno e li descriviamo per quello che sono: misure prese a mano, condizioni senza giri di parole, prezzo chiaro.</p>
+    <div class="intro">
+    <p class="lead" style="margin-bottom:28px">Blank Label è un archivio di moda indipendente. Ricerchiamo, verifichiamo e rimettiamo in circolo capi, calzature e accessori che hanno segnato il design contemporaneo.</p></div>
+    <p>Il nome rende omaggio alla prima etichetta di Maison Margiela: un rettangolo di cotone bianco, privo di qualsiasi scritta, fissato al capo da quattro punti visibili. Un gesto che spostava l'attenzione dal marchio all'oggetto.</p>
+    <p>È lo stesso principio che guida il nostro lavoro. Ogni pezzo viene scelto per la sua storia e la sua costruzione, esaminato con cura e presentato per ciò che è: misure rilevate a mano, condizioni descritte con precisione, prezzo trasparente.</p>
   </div>
-  <div class="pic"><img src="label.png" alt="Etichetta bianca senza scritte, fissata con quattro punti agli angoli"></div>
-</div></section>
-<section class="band" style="padding-top:0"><div class="wrap pill">
-  <div><h3>Selezione</h3><p>Scegliamo solo capi che compreremmo noi: stagioni, linee e modelli che hanno lasciato un segno.</p></div>
-  <div><h3>Originalità</h3><p>Ogni pezzo viene verificato prima di essere messo in vendita, con foto dei dettagli che contano.</p></div>
-  <div><h3>Trasparenza</h3><p>Segni d'uso, riparazioni e difetti sono sempre indicati nella scheda del prodotto.</p></div>
+  <div class="pic" id="lblBox"><canvas id="lbl3d" role="img" aria-label="Etichetta bianca in 3D, trascinala per ruotarla"></canvas><img class="lfb" src="label.png" alt="Etichetta bianca senza scritte, fissata con quattro punti agli angoli"><span class="hint3d">Trascina per ruotare</span></div>
 </div></section>
 </main>
 
 <!-- ================= CONTATTI ================= -->
 <main class="view" id="v-contatti">
 <style>
-.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px);align-items:start}
+.ct{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,40px);max-width:780px;margin-inline:auto}
+.side{text-align:center}.side .ph{margin-bottom:14px}.side .lead{margin-inline:auto;margin-bottom:0!important}
 .side p{color:var(--mute);margin:0 0 22px}
 .side dl{display:grid;gap:4px 0;margin:0}
 .side dt{font-weight:600;margin-top:14px}.side dd{margin:0;color:var(--mute)}
@@ -256,7 +270,7 @@ form textarea{min-height:150px;resize:vertical}
 .send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .ok{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:18px;border:1px solid var(--line)}
 .ok b{display:block;margin-bottom:4px}
-@media(max-width:820px){.ct{grid-template-columns:1fr}}
+
 @media(max-width:520px){form{grid-template-columns:1fr}}
 </style>
 <section class="band"><div class="wrap ct">
@@ -285,6 +299,7 @@ footer{background:#000;color:#a1a1a6;font-size:14px}
 @font-face{font-family:SI;src:url(data:font/woff2;base64,d09GMgABAAAAAAOYAAsAAAAABcwAAANNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA8CoUMhE8BNgIkAwoLCAAEIAWCCgcgG8IEUVQskgAfCeXGZWVLkjSKbdyF3/nwOd3LTzbm4rWZSHpNcZEK+GkKHMXDw9vu/d2/u2qTimmCTZCiSWJVZbnJ/u9UvWDsQmPSPf/CQUpsd9IYG6R4r4C1vpI0xWKoa3q1ggWr1rgm/Qvu1scql4MCaHHjgexpOULoXTX9nbDAAMDzKArA5PFYTg3IT2cA2B8DgGyIitDV1Arwu4IztR7Xv+f7YeY4oL3aIAdAIZ9Uhu6aoFGZY3gw6hkKmaXG82B5KNMUPy4NX72Fb6BmAPBNEKaGmiJ0TPUfEsfkBIXbbVjWdoujAoruhMpk4efSVVCyy14qtdvqpPw08d0wjgs5PayMOvvS7qh4p91Wqb3UWeW/7VX4Jcm9cJkqVJaqiDzzwvaIaIftFtaGdZD7bH4ecl54O+Q0p3V2jD1y4dyhbUcvanGXu1mRomCZRIWlYiXmhPJoIqlKJVMoWLlci1O+VI5x+z1WmyTnuqLiIPfZKl9nt9aektptfarFya+t68GWvBHtyLygLXPf566SZNc+/F/7dRvNmMMCetS/tMxvhBYYEZ8FbdqIFviPlJWO+AloRwff+eMBjkUqyXdem+ijpaWjNyGn4xPJi84DP2xJogHRmtFyMiSJtjMHu14kEsrBawbbnRx38UbnxRlsSDSRM0pgD3XubGiwfdrHwLrPx6yve/9XTiPdzHajd6XAM90jNdU93XNfU0r1cE99NX9f3dxWFCYTWlYa2lEWGlra0fuecPdM2yG7TMQcx7Vu/XGovik4s/Sw3z7r2uCPDku/WNb6FuisbCLdm9r7Fj0D84Sd52ei/Ars268tsT7lqutMAh+qemGcrfAOn+USVOCZbNdumGjNydxv6WaasToJxvU7o4+jGsBTPE8Ua7u4fGKOowAUuNyLT1Tpx3zT0GaOAzC7Ln5mB/Bz/GnmAfMFoIEAAAqYF8xUoNkFCOQTZHlsSI9Lcd1sLSYAD2GLlKJRqQn0fDihWCglhJ5emv5GMyBqrLDj6sxslMzTARwE8ovfL9KpxaAGvfrUaOdgnIM+LTp0a9fAV4s6XTr1cXDYr1eLWgNu13haMIp3kNku0qBJy7Wr8cWruS0K61/sMLdDnBKsOjtDmkbGOgA=) format("woff2");font-display:block}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
 footer .wm{color:#f5f5f7;font-size:28px}
+.fbrand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:#a1a1a6;font-size:16px}.fdot{width:6px;height:6px;border-radius:50%;background:#f5f5f7;flex:none}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;overflow:visible;flex:none}
 footer nav a{color:#d1d1d6;padding:8px 0;text-decoration:none;font-size:15px}
 footer nav a:hover{color:#fff}
@@ -296,11 +311,11 @@ footer .legal p{margin:0}
 .si{font-family:SI;font-style:normal;font-size:18px;line-height:1}
 </style>
 <footer class="band"><div class="wrap">
-  <div><div class="wm">Blank Label</div><p>Archivio di moda</p></div>
+  <div class="fbrand"><span class="wm">Blank Label</span><span class="fdot" aria-hidden="true"></span><span>Archivio di moda</span></div>
   <nav aria-label="Pagine nel piè di pagina"><a href="#prodotti">Prodotti</a><a href="#chi-siamo">Chi siamo</a><a href="#contatti">Contattaci</a></nav>
 </div><div class="wrap legal">
   <p>© Blank Label · Partita IVA: da inserire</p>
-  <p>Email: da collegare</p>
+  <p>Email: <a href="mailto:blanklabelll@gmail.com" style="color:#f5f5f7">blanklabelll@gmail.com</a></p>
   <div class="soc"><span class="ic" title="Instagram: da collegare"><i class="si" aria-hidden="true">&#xefa6;</i><span>Instagram</span></span><span class="ic" title="Vinted: da collegare"><i class="si" aria-hidden="true">&#xf6ac;</i><span>Vinted</span></span><span class="ic" title="Vestiaire Collective: da collegare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5a2 2 0 1 1 2-2"/><path d="M12 7.5v1.5L3 15.5a1.2 1.2 0 0 0 .7 2.2h16.6a1.2 1.2 0 0 0 .7-2.2L12 9"/></svg><span>Vestiaire Collective</span></span></div>
 </div></footer>
 
@@ -358,7 +373,7 @@ let P=[
 {id:12,cat:'borse',t:'tote',c:'#cfc8bb',brand:'Jil Sander',name:'Tote in tela e pelle',season:'2010s',size:'Unica',cond:'Ottime',score:8,price:280,comp:'Tela di cotone, pelle',desc:'Tote morbida in tela grezza con manici in pelle. Nessuna macchia.',m:{Larghezza:'42 cm',Altezza:'36 cm'}},
 {id:13,cat:'accessori',t:'belt',c:'#1a1a1a',brand:'Ann Demeulemeester',name:'Cintura in pelle con fibbia',season:'AW 2005',size:'Unica',cond:'Buone',score:7,price:150,comp:'Pelle, metallo',desc:'Cintura alta in pelle spessa con fibbia brunita. Segni sui fori più usati.',m:{Lunghezza:'104 cm',Altezza:'4 cm'},sold:true}
 ];
-P.forEach(p=>{p.id=String(p.id);p.ord=+p.id});
+P.forEach(p=>{p.id=String(p.id);p.ord=+p.id});P=P.filter(p=>!p.sold);
 const CATS=[['tutto','Tutto'],['abbigliamento','Abbigliamento'],['scarpe','Scarpe'],['borse','Borse'],['accessori','Accessori']];
 
 /* ---------- disegni dei capi ---------- */
@@ -419,12 +434,11 @@ function openSheet(el){lastFocus=document.activeElement;veil.classList.add('on')
 function product(id){const p=P.find(x=>x.id===id);const inCart=cart.includes(id);
  pd.innerHTML=`<button class="x" aria-label="Chiudi">×</button><div class="in"><div class="pic">${pic(p)}</div><div class="txt">
  <div class="brand">${p.brand}</div><h3>${p.name}</h3><div class="pr">${eur(p.price)}</div><p style="white-space:pre-line">${p.desc}</p>
- <dl class="facts">${[['Taglia',p.size],['Stagione',p.season],['Condizioni',p.cond&&(p.score?`${p.cond} (${p.score}/10)`:p.cond)],['Composizione',p.comp]].filter(f=>f[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+ <dl class="facts">${[['Taglia',p.size],['Stagione',p.season],['Condizioni',p.cond&&(p.score?`${p.cond} (${p.score}/10)`:p.cond)],['Scatola originale',p.box],['Composizione',p.comp]].filter(f=>f[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
  ${p.m&&Object.keys(p.m).length?`<table><thead><tr><th>Misura (in piano)</th><th>cm</th></tr></thead><tbody>${Object.entries(p.m).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>`:''}
- <div class="btns"><button class="pbtn" id="add" ${p.sold?'disabled':''}>${p.sold?'Venduto':inCart?'Nel carrello':'Aggiungi al carrello'}</button><a class="pbtn ghost" href="#contatti" id="ask">Chiedi informazioni</a></div></div></div>`;
+ <div class="btns"><button class="pbtn" id="add" ${p.sold?'disabled':''}>${p.sold?'Venduto':inCart?'Nel carrello':'Aggiungi al carrello'}</button></div></div></div>`;
  openSheet(pd);
  pd.querySelector('.x').onclick=close;
- pd.querySelector('#ask').onclick=()=>{close();setTimeout(()=>{$('#prod').value=`${p.brand} – ${p.name}`;$('#motivo').value='Informazioni su un prodotto'},50)};
  const add=pd.querySelector('#add');add.onclick=()=>{if(!cart.includes(id)){cart.push(id);save()}add.textContent='Nel carrello'};
 }
 function save(){try{localStorage.setItem('bl-cart',JSON.stringify(cart))}catch(e){}const n=$('#cartN'),was=n.textContent;n.textContent=cart.length;n.hidden=!cart.length;$('#cartOpen').setAttribute('aria-label',cart.length?`Carrello, ${cart.length} ${cart.length===1?'articolo':'articoli'}`:'Carrello');if(was&&+was<cart.length){n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}}
@@ -449,7 +463,7 @@ function photoUrl(v){if(Array.isArray(v))v=v[0];if(typeof v==='string'&&v.trim()
  return CFG.photoBucket?`${base()}/storage/v1/object/public/${CFG.photoBucket}/${v.replace(/^\//,'').split('/').map(encodeURIComponent).join('/')}`:''}
 const isSold=v=>v===true||/^(venduto|venduta|sold|si|sì|true|1)$/i.test(String(v??'').trim());
 async function loadRemote(){
- const k=Object.assign({id:'id',brand:'marca',name:'nome',category:'categoria',size:'taglia',condition:'condizioni',price:'prezzo_previsto',description:'note',photo:'foto',sold:'venduto',published:'',created:'created_at'},CFG.columns||{});
+ const k=Object.assign({id:'id',brand:'marca',name:'nome',category:'categoria',size:'taglia',condition:'condizioni',price:'prezzo_previsto',description:'note',photo:'foto',sold:'venduto',box:'scatola',published:'',created:'created_at'},CFG.columns||{});
  grid.innerHTML=$('#latest').innerHTML='<p class="empty">Caricamento dei prodotti…</p>';
  try{
   let u=`${base()}/rest/v1/${encodeURIComponent(CFG.table||'prodotti_sito')}?select=*`;
@@ -457,7 +471,7 @@ async function loadRemote(){
   const r=await fetch(u,{headers:{apikey:CFG.supabaseAnonKey}});
   if(!r.ok)throw new Error(r.status);
   const rows=await r.json();
-  P=rows.map((x,i)=>{const cat=normCat(x[k.category]);return{id:String(x[k.id]),ord:rows.length-i,cat,t:TYPE[cat],c:'#1b1b1d',brand:esc(x[k.brand]),name:esc(x[k.name]),size:esc(x[k.size]||'Unica'),cond:esc(x[k.condition]),price:Number(String(x[k.price]??'').replace(',','.'))||0,desc:esc(x[k.description]),photo:photoUrl(x[k.photo]),sold:isSold(x[k.sold])}});
+  P=rows.map((x,i)=>{const cat=normCat(x[k.category]);return{id:String(x[k.id]),ord:rows.length-i,cat,t:TYPE[cat],c:'#1b1b1d',brand:esc(x[k.brand]),name:esc(x[k.name]),size:esc(x[k.size]||'Unica'),cond:esc(x[k.condition]),price:Number(String(x[k.price]??'').replace(',','.'))||0,desc:esc(x[k.description]),photo:photoUrl(x[k.photo]),sold:isSold(x[k.sold]),box:esc(x[k.box]||'')}}).filter(p=>!p.sold);
   cart=cart.filter(id=>P.some(p=>p.id===id&&!p.sold));
  }catch(e){P=[];grid.innerHTML=$('#latest').innerHTML='<p class="empty">Non riusciamo a caricare i prodotti in questo momento. Riprova tra poco.</p>';return}
  renderTabs();render();latest();prodOptions();save();
@@ -504,6 +518,36 @@ cf.addEventListener('submit',e=>{e.preventDefault();
   .finally(()=>{btn.disabled=false;btn.textContent='Invia richiesta'});
 });
 
+/* ---------- etichetta 3D in Chi siamo ---------- */
+let L3=false;
+function initLabel3d(){
+ if(L3||!window.THREE)return;L3=true;
+ const box=$('#lblBox'),cv=$('#lbl3d');let R;
+ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!R.getContext())return}catch(e){return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,4.6);
+ scene.add(new THREE.HemisphereLight(0xffffff,0xa8a8a8,.68));
+ const k=new THREE.DirectionalLight(0xffffff,.6);k.position.set(2.5,3,3);scene.add(k);
+ const f=new THREE.DirectionalLight(0xffffff,.3);f.position.set(-3,-1,-3);scene.add(f);
+ const W=2.1,H=W*565/1024,g=new THREE.PlaneGeometry(W,H,48,24),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,-.09*x*x+.015*Math.sin(y*6+x*2))}
+ g.computeVertexNormals();
+ const t=new THREE.TextureLoader().load('label.webp',()=>box.classList.add('r3d'));t.encoding=THREE.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,alphaTest:.3,side:THREE.DoubleSide,roughness:.85,metalness:0}));
+ m.rotation.set(.28,-.55,-.06);scene.add(m);
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=(w<600?4.9:6.2)/Math.min(1,w/h);cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(box);size();
+ let drag=false,lx=0,ly=0,vx=0,vy=.012,seen=true;const AUTO=.012;
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);
+ box.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;box.setPointerCapture(e.pointerId);box.classList.add('used')});
+ box.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.012;vx=(e.clientY-ly)*.008;lx=e.clientX;ly=e.clientY;m.rotation.y+=vy;m.rotation.x=Math.max(-1,Math.min(1,m.rotation.x+vx))});
+ const up=()=>{drag=false};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ (function loop(){requestAnimationFrame(loop);if(!seen||!box.offsetParent)return;
+  if(!drag){vy*=.95;vx*=.9;vy+=((reduceM?0:AUTO)-vy)*.03;m.rotation.y+=vy;m.rotation.x+=(.28-m.rotation.x)*.02+vx}
+  R.render(scene,cam)})();
+}
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ---------- pagine ---------- */
 const views=['home','prodotti','chi-siamo','contatti'];
 function route(){let h=location.hash.slice(1);if(!views.includes(h))h='home';
@@ -511,6 +555,7 @@ function route(){let h=location.hash.slice(1);if(!views.includes(h))h='home';
  document.querySelectorAll('header nav a,#mnav a').forEach(a=>{if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=h==='home'?'Blank Label':({prodotti:'Prodotti','chi-siamo':'Chi siamo',contatti:'Contatti'})[h]+' · Blank Label';
  window.scrollTo(0,0);
+ if(h==='chi-siamo')setTimeout(initLabel3d,0);
 }
 const mnav=$('#mnav'),mbtn=$('#menuBtn');
 function menu(open){mnav.classList.toggle('on',open);mbtn.setAttribute('aria-expanded',open);mbtn.setAttribute('aria-label',open?'Chiudi menu':'Apri menu');document.body.style.overflow=open?'hidden':''}
@@ -546,7 +591,7 @@ function frame(){
  V[2].style.opacity=f2;V[2].style.transform=`translateX(${(1-k2)*3}%) rotateY(${(1-k2)*A}deg) scale(${1-(1-k2)*.02})`;
  const z=mix(1.05,1,ss(ps/.8));
  const E=ss((ps-.8)/.12),mob=innerWidth<=820;
- vw.style.transform=`translateY(${-E*(mob?14:17)}%) scale(${z*(1-E*(mob?.12:.3))}) rotateX(${py*-1.5}deg) rotateY(${px*2}deg)`;
+ vw.style.transform=`translate(${mob?0:-E*30}%,${mob?-E*14:0}%) scale(${z*(1-E*(mob?.12:.1))}) rotateX(${py*-1.5}deg) rotateY(${px*2}deg)`;
  // etichetta: parte a destra, gira intorno al capo e si posa nel colletto
  const S=stage.getBoundingClientRect(),B=vw.getBoundingClientRect(),W=B.width,H=B.height,L=B.left-S.left,T=B.top-S.top;
  const u=ss((ps-.16)/.62),fw=SPOT.w*W;
@@ -606,9 +651,9 @@ function start3d(){
   px+=(tx-px)*.05;py+=(ty-py)*.05;
   const a=ss((ps-.1)/.6),Z=ss((ps-.06)/.66),u=ss((ps-.14)/.64),E=ss((ps-.8)/.12),mob=asp<.9;
   // inquadratura: parte stretta sulla metà alta del retro, si allarga sul capo intero
-  const d0=Math.max(FH*.56/(2*T),FW*(mob?.42:.95)/(2*T*asp)),d1=Math.max(FH*1.05/(2*T),FW*1.35/(2*T*asp)),d=mix(d0,d1,Z)*(1+E*(mob?.12:.42));
-  const ly=mix(FH*.2,-FH*.02,Z)-E*FH*(mob?.14:.2);
-  cam.position.set(px*.25,ly+.15-py*.15,d);cam.lookAt(0,ly,0);
+  const d0=Math.max(FH*.56/(2*T),FW*(mob?.42:.95)/(2*T*asp)),d1=Math.max(FH*1.05/(2*T),FW*1.35/(2*T*asp)),d=mix(d0,d1,Z)*(1+E*(mob?.12:.12)),ox=mob?0:E*FW*.64;
+  const ly=mix(FH*.2,-FH*.02,Z)-E*FH*(mob?.14:0);
+  cam.position.set(px*.25+ox,ly+.15-py*.15,d);cam.lookAt(ox,ly,0);
   jacket.rotation.y=Math.PI*(1-a)+px*.2+Math.sin(t*.45)*.05*(1-a);jacket.rotation.x=py*.04;jacket.updateMatrixWorld();
   const hw=d*T*asp,sx=Math.min(FW*.62,hw*.72)+px*.25,sy=mix(FH*.2,ly,0)+FH*.02-py*.15+Math.sin(t*1.1)*.04*(1-u);
   W3.copy(tgt);jacket.localToWorld(W3);
