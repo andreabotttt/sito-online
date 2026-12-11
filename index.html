@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Blank Label</title>
+<meta name="claude:search" content="Bozza del sito di Blank Label, negozio di rivendita di moda d'archivio. La home mostra un blazer nero fotografato che ruota dal retro al lato al fronte mentre un'etichetta bianca vola e si posa nel colletto, guidata dallo scorrimento come in una pagina di prodotto Apple. Pagine separate per prodotti con filtri e schede con taglia, misure e prezzo, chi siamo, contatti con modulo di richiesta e un carrello. Stile minimale in bianco e nero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: silenzioso, da atelier; poche parole, molta aria.
+   IDEA: l'etichetta bianca senza nome cucita con quattro punti nel colletto.
+   PICTURE: blazer nero in 3D che ruota, l'etichetta che vola e si posa; scorrimento in stile pagina prodotto Apple.
+   COLOUR and TYPE: nero assoluto per la scena, bianco carta per il negozio, blu elettrico per prezzi e azioni; Archivo + Inter.
+   LAYOUT: una pagina per voce (home, prodotti, chi siamo, contatti), griglia prodotti, carrello laterale. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#111112,#f1f1ef);--mute:light-dark(#67676c,#a3a3a9);--line:light-dark(#e5e5e5,#28282c);--card:light-dark(#f2f2f1,#19191b);--acc:light-dark(#1f3dff,#93a1ff);--bad:light-dark(#c4221b,#ff7b72);--night:#000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.wm{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(36px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.ph{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.04em}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:60ch;margin:16px 0 0}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.pbtn.ghost{background:transparent;color:var(--ink)}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);color:#111;border-bottom:1px solid #e6e6e6}
+header .in{display:flex;align-items:center;gap:16px;min-height:56px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.wm{font-weight:800;font-size:23px;letter-spacing:-.02em;color:inherit;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+nav a{color:#56565b;text-decoration:none;padding:10px 14px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav a:hover{color:#000}
+nav a[aria-current=page]{color:#000;font-weight:600}
+.cn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:8px;border-radius:999px;background:#fff;color:#111;font-size:13px;font-weight:700}.cn[hidden]{display:none}.cn.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.35)}}
+.srchbtn{margin-right:-8px;display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#111;flex:none}.srchbtn:hover{background:#f0f0f0}
+.sbar{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;border-top:1px solid #eee;box-shadow:0 24px 40px rgba(0,0,0,.12);max-height:calc(100svh - 56px);overflow:auto}
+.sin{max-width:820px;margin:0 auto;padding:18px max(5vw,16px) 26px}
+.sfield{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ddd;padding-bottom:10px}
+.sfield svg{color:#86868b;flex:none}
+.sfield input{flex:1;border:0;outline:0;background:transparent;font-size:clamp(20px,2.4vw,26px);font-weight:600;min-height:48px;color:#111}
+.sx{border:0;background:none;color:#56565b;min-height:44px;padding:0 4px}
+.slab{font-size:13px;color:#86868b;margin:18px 0 8px}
+.sres{display:grid;gap:2px}
+.sres button{all:unset;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px;border-radius:10px}
+.sres button:hover,.sres button:focus-visible{background:#f3f3f3}
+.sres .th{background:#f2f2f1;border-radius:8px;aspect-ratio:4/5;display:grid;place-items:center}.sres svg{width:82%}
+.sres small{display:block;color:#86868b}
+.sres .pr{font-weight:600;color:#1f3dff;white-space:nowrap}
+.sres .all{grid-template-columns:1fr;color:#1f3dff;font-weight:600;padding:12px 8px}
+.snone{color:#86868b;padding:8px}
+.cartbtn{display:inline-flex;align-items:center;background:#111;color:#fff;border:0;border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;white-space:nowrap}
+.bagic{display:none}
+.menubtn{display:none;width:44px;height:44px;border:0;background:none;padding:0;position:relative;flex:none;margin-right:-10px}
+.menubtn span{position:absolute;left:12px;right:12px;height:1.6px;background:#111;transition:transform .3s,top .3s}
+.menubtn span:first-child{top:18px}.menubtn span:last-child{top:25px}
+.menubtn[aria-expanded=true] span:first-child{top:21.5px;transform:rotate(45deg)}.menubtn[aria-expanded=true] span:last-child{top:21.5px;transform:rotate(-45deg)}
+.mnav{position:fixed;left:0;right:0;top:56px;bottom:0;z-index:29;background:#fff;padding:20px max(5vw,20px) calc(30px + env(safe-area-inset-bottom));display:none;flex-direction:column;overflow:auto}
+.mnav.on{display:flex;animation:mfade .3s}
+@keyframes mfade{from{opacity:0;transform:translateY(-8px)}}
+.mnav a{color:#111;text-decoration:none;font:800 32px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;padding:12px 0;border-bottom:1px solid #eee}
+.mnav a[aria-current=page]{color:#86868b}
+.mnav p{margin-top:auto;color:#86868b;font-size:14px;padding-top:28px}
+@media(max-width:700px){
+ header .in{gap:6px;min-height:56px}
+ header nav{display:none}
+ .wm{flex:1;font-size:22px}
+ .menubtn{display:block}
+ .bagic{display:block}.cartt{display:none}
+ .cartbtn{position:relative;background:transparent;color:#111;width:44px;height:44px;min-height:44px;padding:0;justify-content:center}
+ .cartbtn .cn{position:absolute;top:4px;right:2px;margin:0;min-width:18px;height:18px;font-size:11px;padding:0 4px;background:#111;color:#fff}
+ .srchbtn{margin-right:0}
+}
+</style>
+<header><div class="in">
+  <a class="wm" href="#home">Blank Label</a>
+  <nav aria-label="Pagine">
+    <a href="#home" data-r="home">Home</a>
+    <a href="#prodotti" data-r="prodotti">Prodotti</a>
+    <a href="#chi-siamo" data-r="chi-siamo">Chi siamo</a>
+    <a href="#contatti" data-r="contatti">Contatti</a>
+  </nav>
+  <button class="srchbtn" id="srchBtn" aria-label="Cerca" aria-controls="sbar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+  <button class="cartbtn" id="cartOpen" aria-label="Carrello"><svg class="bagic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cartt">Carrello</span><span class="cn" id="cartN" hidden></span></button>
+  <button class="menubtn" id="menuBtn" aria-label="Apri menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+</div>
+<div class="sbar" id="sbar" hidden><div class="sin">
+  <div class="sfield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Cerca marchio o capo" aria-label="Cerca nell'archivio" autocomplete="off"><button class="sx" id="sclose" aria-label="Chiudi ricerca">Annulla</button></div>
+  <p class="slab" id="slab">Ultimi arrivi</p>
+  <div class="sres" id="sres"></div>
+</div></div></header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="#home" data-r="home">Home</a><a href="#prodotti" data-r="prodotti">Prodotti</a><a href="#chi-siamo" data-r="chi-siamo">Chi siamo</a><a href="#contatti" data-r="contatti">Contattaci</a><p>Blank Label · Archivio di moda</p></nav>
+
+<!-- ================= HOME ================= -->
+<main class="view" id="v-home">
+<style>
+#hero{height:460vh;background:#000;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.views{position:absolute;left:50%;top:50%;height:min(90svh,calc(100vw * 1.25));aspect-ratio:3/4;translate:-50% -50%;perspective:1600px;will-change:transform}
+.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#v0{opacity:1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .9s}.is3d canvas{display:block}.is3d canvas.ready{opacity:1}.is3d .views,.is3d .lbl{display:none}
+.lbl{position:absolute;left:0;top:0;width:100px;height:auto;will-change:transform;pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);text-align:center;color:#f5f5f7;padding:0 20px;opacity:0;will-change:opacity,transform;pointer-events:none}
+.cap h1{font-size:clamp(52px,9vw,128px);font-weight:800;letter-spacing:-.045em}
+.cap p{color:#a1a1a6;font-size:clamp(17px,1.6vw,21px);margin:12px auto 0;max-width:40ch}
+.cap .pbtn{background:#f5f5f7;color:#111;border-color:#f5f5f7;margin-top:22px}
+@media(max-width:820px){.views{top:44%;height:min(74svh,calc(100vw * 1.3))}}
+</style>
+<section id="hero" aria-label="Introduzione">
+  <div class="stage" id="stage">
+    <div class="views" id="views">
+      <img class="v" id="v0" src="v-back.jpg" alt="Blazer nero visto da dietro, con i quattro punti bianchi sotto il colletto">
+      <img class="v" id="v1" src="v-side.jpg" alt="" loading="eager">
+      <img class="v" id="v2" src="v-front.jpg" alt="" loading="eager">
+    </div>
+    <canvas id="gl" role="img" aria-label="Blazer nero in 3D che ruota dal retro al fronte; un'etichetta bianca si posa nel colletto"></canvas>
+    <img class="lbl" id="lbl" src="label.webp" alt="">
+    <div class="cap" id="c3"><h1>Blank Label</h1><p>Archivio di moda · abbigliamento, scarpe e borse.</p><a class="pbtn" href="#prodotti">Esplora l'archivio</a></div>
+  </div>
+</section>
+
+<style>
+.new .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.new h2,.std h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.03em}
+.sample{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="band new"><div class="wrap">
+  <div class="head"><div><h2>Ultimi arrivi</h2><p class="sample demo">Prodotti e prezzi di esempio.</p></div><a class="pbtn ghost" href="#prodotti">Tutti i prodotti</a></div>
+  <div class="grid" id="latest"></div>
+</div></section>
+
+<style>
+.std{background:#000;color:#f5f5f7}
+.std .sub{color:#a1a1a6;max-width:56ch;margin:14px 0 40px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.steps>div{background:#111113;border-radius:18px;padding:28px}
+.steps h3{font-size:21px;margin-bottom:10px}
+.steps p{color:#a1a1a6;margin:0}
+.steps svg{width:40px;height:40px;margin-bottom:18px}
+</style>
+<section class="band std"><div class="wrap">
+  <h2>I nostri standard</h2>
+  <p class="sub">Tre impegni che valgono per ogni ordine.</p>
+  <div class="steps">
+    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><rect x="6" y="12" width="32" height="20" rx="2"/><path d="M10 16h3M31 16h3M10 28h3M31 28h3"/></svg><h3>Originalità dei prodotti</h3><p>Ogni capo viene verificato, misurato a mano e fotografato con eventuali segni d'uso ben visibili.</p></div>
+    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><path d="M6 14h22v16H6zM28 19h6l4 5v6H28z"/><circle cx="13" cy="32" r="3"/><circle cx="32" cy="32" r="3"/></svg><h3>Spedizione</h3><p>Testo da completare: corriere, tempi e costi per Italia ed estero.</p></div>
+    <div><svg viewBox="0 0 44 44" fill="none" stroke="#f5f5f7" stroke-width="2"><path d="M12 18a12 12 0 1 1 0 10"/><path d="M8 12v7h7"/></svg><h3>Resi</h3><p>Testo da completare: giorni per il reso e condizioni.</p></div>
+  </div>
+</div></section>
+</main>
+
+<!-- ================= PRODOTTI ================= -->
+<main class="view" id="v-prodotti">
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:32px 0 14px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tools input,.tools select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 14px}
+.tools input{flex:1 1 220px}.tools select{flex:1 1 140px;max-width:220px}@media(max-width:520px){.tools select{max-width:none}}.tools select[hidden]{display:none}
+.count{color:var(--mute);font-size:14px;margin:0 0 20px}
+.tools{margin-bottom:16px}
+.sizes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
+.sizes span{font-size:14px;font-weight:600;margin-right:6px}
+.sizes button{min-width:48px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(14px,2vw,28px)}
+.card{all:unset;cursor:pointer;display:block;border-radius:14px}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.card .img{position:relative;aspect-ratio:4/5;background:var(--card);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.card .img svg{width:78%;height:78%;transition:transform .4s}
+img.ph{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.card:hover img.ph{transform:scale(1.03)}#pd .pic img.ph{max-height:80vh;object-fit:contain}
+.card:hover .img svg{transform:scale(1.04)}
+.card .meta{padding:12px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.card .brand{font-weight:600}
+.card .name,.card .size{color:var(--mute);font-size:14px;grid-column:1}
+.card .price{font-weight:600;color:var(--acc);white-space:nowrap;grid-row:1;grid-column:2;text-align:right}
+.sold .img{opacity:.55}
+.badge{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 10px;border-radius:999px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .meta{grid-template-columns:1fr}.card .price{grid-row:auto;grid-column:1;text-align:left}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 class="ph">Prodotti</h1>
+    <p class="sample" style="max-width:70ch;margin-top:14px">Ogni prodotto che vedi in foto è esattamente quello che riceverai: fotografiamo il capo reale, senza ritocchi. Ti chiediamo di guardare con attenzione tutte le foto e la descrizione, dove segnaliamo eventuali difetti o segni d'uso, se presenti.</p>
+  <div class="tabs" role="group" aria-label="Categorie" id="tabs"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cerca marchio o capo" aria-label="Cerca">
+    <select id="sizes" aria-label="Taglia" hidden></select>
+    <select id="sort" aria-label="Ordina"><option value="new">Ultimi arrivi</option><option value="up">Prezzo crescente</option><option value="down">Prezzo decrescente</option></select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+</main>
+
+<!-- ================= CHI SIAMO ================= -->
+<main class="view" id="v-chi-siamo">
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.about .pic{aspect-ratio:4/5;display:grid;place-items:center}
+.about .pic img{width:72%;height:auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.16)) drop-shadow(0 1px 2px rgba(0,0,0,.18));transform:rotate(-4deg)}
+.about p{color:var(--mute);margin:0 0 16px;max-width:60ch;font-size:17px}
+.about .lead{font-size:clamp(19px,2vw,22px);color:var(--ink)}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;border-top:1px solid var(--line);padding-top:36px}
+.pill h3{font-size:22px;margin-bottom:8px}
+.pill p{color:var(--mute);margin:0}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:8px}.about .pic{aspect-ratio:auto;padding:28px 0 8px}.about .pic img{width:78%}}
+</style>
+<section class="band"><div class="wrap about">
+  <div>
+    <h1 class="ph">Chi siamo</h1>
+    <p class="lead" style="margin-bottom:28px">Blank Label è un archivio di moda in rivendita: capi, scarpe e borse dei marchi che hanno cambiato il modo di vestire.</p>
+    <p>Il nome viene dalla prima etichetta di Maison Margiela: un rettangolo di cotone bianco, completamente vuoto, fissato al capo con quattro punti visibili dall'esterno. Nessun logo, nessuna firma. Contava solo il capo.</p>
+    <p>Partiamo dalla stessa idea. Cerchiamo pezzi con una storia, li controlliamo uno per uno e li descriviamo per quello che sono: misure prese a mano, condizioni senza giri di parole, prezzo chiaro.</p>
+  </div>
+  <div class="pic"><img src="label.png" alt="Etichetta bianca senza scritte, fissata con quattro punti agli angoli"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap pill">
+  <div><h3>Selezione</h3><p>Scegliamo solo capi che compreremmo noi: stagioni, linee e modelli che hanno lasciato un segno.</p></div>
+  <div><h3>Originalità</h3><p>Ogni pezzo viene verificato prima di essere messo in vendita, con foto dei dettagli che contano.</p></div>
+  <div><h3>Trasparenza</h3><p>Segni d'uso, riparazioni e difetti sono sempre indicati nella scheda del prodotto.</p></div>
+</div></section>
+</main>
+
+<!-- ================= CONTATTI ================= -->
+<main class="view" id="v-contatti">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,90px);align-items:start}
+.side p{color:var(--mute);margin:0 0 22px}
+.side dl{display:grid;gap:4px 0;margin:0}
+.side dt{font-weight:600;margin-top:14px}.side dd{margin:0;color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px;background:var(--card);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.f{display:grid;gap:6px}.f.w{grid-column:1/-1}
+label{font-size:14px;font-weight:600}
+label .req{color:var(--mute);font-weight:400}
+form input,form select,form textarea{min-height:48px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;width:100%}
+form textarea{min-height:150px;resize:vertical}
+.err{color:var(--bad);font-size:13px;min-height:0}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--bad)}
+.chk{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.ok{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.ok b{display:block;margin-bottom:4px}
+@media(max-width:820px){.ct{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap ct">
+  <div class="side">
+    <h1 class="ph">Contattaci</h1>
+    <p class="lead">Domande su un capo, un ordine o un reso? Scrivici e ti rispondiamo il prima possibile.</p>
+  </div>
+  <form id="cf" novalidate>
+    <div class="f"><label for="nome">Nome <span class="req">*</span></label><input id="nome" autocomplete="given-name" required><span class="err"></span></div>
+    <div class="f"><label for="cognome">Cognome <span class="req">*</span></label><input id="cognome" autocomplete="family-name" required><span class="err"></span></div>
+    <div class="f"><label for="email">Email <span class="req">*</span></label><input id="email" type="email" autocomplete="email" required><span class="err"></span></div>
+    <div class="f"><label for="tel">Telefono</label><input id="tel" type="tel" autocomplete="tel"><span class="err"></span></div>
+    <div class="f"><label for="motivo">Motivo <span class="req">*</span></label><select id="motivo" required><option value="">Scegli…</option><option>Informazioni su un prodotto</option><option>Ordine e spedizione</option><option>Reso o rimborso</option><option>Problema con un capo ricevuto</option><option>Vuoi vendere i tuoi capi</option><option>Altro</option></select><span class="err"></span></div>
+    <div class="f"><label for="ordine">Numero d'ordine</label><input id="ordine" placeholder="Se ne hai uno"><span class="err"></span></div>
+    <div class="f w"><label for="prod">Prodotto di riferimento</label><select id="prod"><option value="">Nessuno</option></select><span class="err"></span></div>
+    <div class="f w"><label for="desc">Descrizione del problema o della richiesta <span class="req">*</span></label><textarea id="desc" required placeholder="Raccontaci cosa ti serve: più dettagli ci dai, più velocemente possiamo aiutarti."></textarea><span class="err"></span></div>
+    <label class="chk"><input type="checkbox" id="priv"><span>Acconsento al trattamento dei dati per ricevere una risposta. <span class="req">*</span></span></label>
+    <div class="send"><button class="pbtn" type="submit">Invia richiesta</button><span class="sample" style="margin:0">* campi obbligatori</span></div>
+    <div class="ok" id="ok" hidden></div>
+  </form>
+</div></section>
+</main>
+
+<style>
+footer{background:#000;color:#a1a1a6;font-size:14px}
+@font-face{font-family:SI;src:url(data:font/woff2;base64,d09GMgABAAAAAAOYAAsAAAAABcwAAANNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA8CoUMhE8BNgIkAwoLCAAEIAWCCgcgG8IEUVQskgAfCeXGZWVLkjSKbdyF3/nwOd3LTzbm4rWZSHpNcZEK+GkKHMXDw9vu/d2/u2qTimmCTZCiSWJVZbnJ/u9UvWDsQmPSPf/CQUpsd9IYG6R4r4C1vpI0xWKoa3q1ggWr1rgm/Qvu1scql4MCaHHjgexpOULoXTX9nbDAAMDzKArA5PFYTg3IT2cA2B8DgGyIitDV1Arwu4IztR7Xv+f7YeY4oL3aIAdAIZ9Uhu6aoFGZY3gw6hkKmaXG82B5KNMUPy4NX72Fb6BmAPBNEKaGmiJ0TPUfEsfkBIXbbVjWdoujAoruhMpk4efSVVCyy14qtdvqpPw08d0wjgs5PayMOvvS7qh4p91Wqb3UWeW/7VX4Jcm9cJkqVJaqiDzzwvaIaIftFtaGdZD7bH4ecl54O+Q0p3V2jD1y4dyhbUcvanGXu1mRomCZRIWlYiXmhPJoIqlKJVMoWLlci1O+VI5x+z1WmyTnuqLiIPfZKl9nt9aektptfarFya+t68GWvBHtyLygLXPf566SZNc+/F/7dRvNmMMCetS/tMxvhBYYEZ8FbdqIFviPlJWO+AloRwff+eMBjkUqyXdem+ijpaWjNyGn4xPJi84DP2xJogHRmtFyMiSJtjMHu14kEsrBawbbnRx38UbnxRlsSDSRM0pgD3XubGiwfdrHwLrPx6yve/9XTiPdzHajd6XAM90jNdU93XNfU0r1cE99NX9f3dxWFCYTWlYa2lEWGlra0fuecPdM2yG7TMQcx7Vu/XGovik4s/Sw3z7r2uCPDku/WNb6FuisbCLdm9r7Fj0D84Sd52ei/Ars268tsT7lqutMAh+qemGcrfAOn+USVOCZbNdumGjNydxv6WaasToJxvU7o4+jGsBTPE8Ua7u4fGKOowAUuNyLT1Tpx3zT0GaOAzC7Ln5mB/Bz/GnmAfMFoIEAAAqYF8xUoNkFCOQTZHlsSI9Lcd1sLSYAD2GLlKJRqQn0fDihWCglhJ5emv5GMyBqrLDj6sxslMzTARwE8ovfL9KpxaAGvfrUaOdgnIM+LTp0a9fAV4s6XTr1cXDYr1eLWgNu13haMIp3kNku0qBJy7Wr8cWruS0K61/sMLdDnBKsOjtDmkbGOgA=) format("woff2");font-display:block}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+footer .wm{color:#f5f5f7;font-size:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;overflow:visible;flex:none}
+footer nav a{color:#d1d1d6;padding:8px 0;text-decoration:none;font-size:15px}
+footer nav a:hover{color:#fff}
+footer p{margin:6px 0 0}
+footer .legal{border-top:1px solid #222;margin-top:32px;padding-top:18px;font-size:13px}
+footer .legal p{margin:0}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.ic{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border:1px solid #2a2a2e;border-radius:999px;color:#d1d1d6}
+.si{font-family:SI;font-style:normal;font-size:18px;line-height:1}
+</style>
+<footer class="band"><div class="wrap">
+  <div><div class="wm">Blank Label</div><p>Archivio di moda</p></div>
+  <nav aria-label="Pagine nel piè di pagina"><a href="#prodotti">Prodotti</a><a href="#chi-siamo">Chi siamo</a><a href="#contatti">Contattaci</a></nav>
+</div><div class="wrap legal">
+  <p>© Blank Label · Partita IVA: da inserire</p>
+  <p>Email: da collegare</p>
+  <div class="soc"><span class="ic" title="Instagram: da collegare"><i class="si" aria-hidden="true">&#xefa6;</i><span>Instagram</span></span><span class="ic" title="Vinted: da collegare"><i class="si" aria-hidden="true">&#xf6ac;</i><span>Vinted</span></span><span class="ic" title="Vestiaire Collective: da collegare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5a2 2 0 1 1 2-2"/><path d="M12 7.5v1.5L3 15.5a1.2 1.2 0 0 0 .7 2.2h16.6a1.2 1.2 0 0 0 .7-2.2L12 9"/></svg><span>Vestiaire Collective</span></span></div>
+</div></footer>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none}
+.veil.on{display:block}
+.sheet{position:fixed;z-index:50;background:var(--bg);color:var(--ink);display:none;overflow:auto}
+.sheet.on{display:block}
+#pd{inset:4vh max(4vw,12px);max-width:1040px;margin:0 auto;border-radius:20px}
+#pd .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#pd .pic{background:var(--card);display:grid;place-items:center;min-height:360px}
+#pd .pic svg{width:76%;max-height:520px}
+#pd .txt{padding:clamp(20px,3vw,40px)}
+#pd h3{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.02em}
+#pd .brand{color:var(--mute);margin-bottom:6px}
+#pd .pr{font-size:26px;font-weight:700;color:var(--acc);margin:14px 0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0;font-size:15px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 18px}
+td,th{padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;z-index:2}
+#cart{top:0;right:0;bottom:0;width:min(420px,100%);padding:24px;border-left:1px solid var(--line)}
+#cart h3{font-size:28px;font-weight:800;margin-bottom:18px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .th{background:var(--card);border-radius:8px;aspect-ratio:4/5;display:grid;place-items:center}.line svg{width:80%}
+.line small{display:block;color:var(--mute)}
+.rm{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:18px 0}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){#pd{inset:0;border-radius:0}#pd .in{grid-template-columns:1fr}#pd .pic{min-height:0;aspect-ratio:1}#pd .pic svg{width:62%}#pd .txt{padding:22px 20px 0}#pd .btns{position:sticky;bottom:0;background:var(--bg);margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-wrap:nowrap}#pd .btns .pbtn{flex:1;padding:0 10px;white-space:nowrap;font-size:15px}#cart{padding:20px 20px calc(20px + env(safe-area-inset-bottom))}}
+</style>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="pd" role="dialog" aria-modal="true" aria-label="Scheda prodotto"></div>
+<aside class="sheet" id="cart" role="dialog" aria-modal="true" aria-label="Carrello"></aside>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- dati di esempio e disegni ---------- */
+let P=[
+{id:1,cat:'abbigliamento',t:'jacket',c:'#19191b',brand:'Maison Margiela',name:'Giacca in denim nero, linea 10',season:'AW 2004',size:'M',cond:'Ottime',score:9,price:490,comp:'100% cotone',desc:'Giacca trucker in denim nero lavato, cuciture a contrasto grigio, bottoni in metallo brunito. Etichetta bianca con i quattro punti sul retro.',m:{Spalle:'46 cm',Petto:'56 cm',Lunghezza:'66 cm',Manica:'64 cm'}},
+{id:2,cat:'abbigliamento',t:'pants',c:'#e9e6df',brand:'Helmut Lang',name:'Jeans painter',season:'SS 1999',size:'S',cond:'Buone',score:7,price:320,comp:'100% cotone',desc:'Jeans a gamba dritta con macchie di vernice originali del modello. Leggera usura sull’orlo.',m:{Vita:'40 cm',Cavallo:'29 cm',Interno:'82 cm',Fondo:'20 cm'}},
+{id:3,cat:'abbigliamento',t:'knit',c:'#4b4f5a',brand:'Raf Simons',name:'Maglione oversize con fori',season:'AW 2002',size:'M',cond:'Ottime',score:9,price:380,comp:'100% lana',desc:'Maglione in lana grossa, vestibilità ampia, fori intenzionali sulle maniche. Nessun pelucco evidente.',m:{Spalle:'58 cm',Petto:'62 cm',Lunghezza:'70 cm',Manica:'60 cm'}},
+{id:4,cat:'abbigliamento',t:'jacket',c:'#2b2623',brand:'Rick Owens',name:'Giubbotto in pelle Stooges',season:'FW 2010',size:'L',cond:'Ottime',score:8,price:890,comp:'Pelle di vitello, fodera in cotone',desc:'Biker corto in pelle morbida, zip asimmetrica. Pelle ben nutrita, leggere pieghe da uso.',m:{Spalle:'44 cm',Petto:'52 cm',Lunghezza:'58 cm',Manica:'66 cm'}},
+{id:5,cat:'abbigliamento',t:'shirt',c:'#f4f4f2',brand:'Comme des Garçons Homme Plus',name:'Camicia bianca asimmetrica',season:'SS 2006',size:'M',cond:'Come nuova',score:10,price:210,comp:'100% cotone',desc:'Camicia in popeline con colletto sfalsato e orlo irregolare. Mai indossata.',m:{Spalle:'45 cm',Petto:'54 cm',Lunghezza:'76 cm',Manica:'63 cm'},sold:true},
+{id:6,cat:'scarpe',t:'tabi',c:'#151516',brand:'Maison Margiela',name:'Stivaletti Tabi in pelle',season:'Collezione continuativa',size:'42',cond:'Ottime',score:8,price:560,comp:'Pelle, suola in cuoio',desc:'Stivaletto con punta divisa e tacco a cilindro. Suola risuolata, tomaia senza graffi.',m:{Soletta:'27 cm',Tacco:'3 cm'}},
+{id:7,cat:'scarpe',t:'high',c:'#1c1c1e',brand:'Rick Owens',name:'Geobasket',season:'SS 2012',size:'43',cond:'Buone',score:7,price:450,comp:'Pelle, suola in gomma',desc:'Sneaker alta in pelle nera con linguetta lunga. Pieghe sulla punta, suola con buona tenuta.',m:{Soletta:'28 cm'}},
+{id:8,cat:'scarpe',t:'low',c:'#d9dadc',brand:'Prada',name:'Sneaker America’s Cup',season:'2000s',size:'42',cond:'Buone',score:7,price:260,comp:'Pelle e tessuto tecnico',desc:'Sneaker bassa in pelle lucida e rete. Piccoli segni sui lati, interno pulito.',m:{Soletta:'27,5 cm'}},
+{id:9,cat:'scarpe',t:'derby',c:'#232020',brand:'Yohji Yamamoto',name:'Derby in pelle spazzolata',season:'AW 2008',size:'41',cond:'Ottime',score:9,price:300,comp:'Pelle, suola in cuoio',desc:'Derby con pianta larga e punta tonda. Tomaia lucida, tacco appena consumato.',m:{Soletta:'26,5 cm'}},
+{id:10,cat:'borse',t:'bag',c:'#191919',brand:'Maison Margiela',name:'Borsa 5AC media',season:'2020',size:'Unica',cond:'Ottime',score:9,price:750,comp:'Pelle di vitello',desc:'Borsa a mano con manico rigido e tracolla removibile. Angoli intatti, interno pulito.',m:{Larghezza:'28 cm',Altezza:'22 cm',Profondità:'12 cm'}},
+{id:11,cat:'borse',t:'pack',c:'#121214',brand:'Prada',name:'Zaino in nylon',season:'2000s',size:'Unica',cond:'Buone',score:7,price:340,comp:'Nylon, finiture in pelle',desc:'Zaino in nylon nero con placca triangolare. Spallacci leggermente segnati.',m:{Larghezza:'30 cm',Altezza:'40 cm',Profondità:'14 cm'}},
+{id:12,cat:'borse',t:'tote',c:'#cfc8bb',brand:'Jil Sander',name:'Tote in tela e pelle',season:'2010s',size:'Unica',cond:'Ottime',score:8,price:280,comp:'Tela di cotone, pelle',desc:'Tote morbida in tela grezza con manici in pelle. Nessuna macchia.',m:{Larghezza:'42 cm',Altezza:'36 cm'}},
+{id:13,cat:'accessori',t:'belt',c:'#1a1a1a',brand:'Ann Demeulemeester',name:'Cintura in pelle con fibbia',season:'AW 2005',size:'Unica',cond:'Buone',score:7,price:150,comp:'Pelle, metallo',desc:'Cintura alta in pelle spessa con fibbia brunita. Segni sui fori più usati.',m:{Lunghezza:'104 cm',Altezza:'4 cm'},sold:true}
+];
+P.forEach(p=>{p.id=String(p.id);p.ord=+p.id});
+const CATS=[['tutto','Tutto'],['abbigliamento','Abbigliamento'],['scarpe','Scarpe'],['borse','Borse'],['accessori','Accessori']];
+
+/* ---------- disegni dei capi ---------- */
+const sh=(c,a)=>{const n=parseInt(c.slice(1),16),f=Math.abs(a)/100,to=a<0?0:255;return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*(1-f)+to*f).toString(16).padStart(2,'0')).join('')};
+function art(t,c){
+ const d=sh(c,-30),l=sh(c,22),st=sh(c,40);
+ const tagS='<g transform="translate(150 24)"><rect width="30" height="18" rx="1.5" fill="#fbfbf9"/><path d="M3 3h3M24 3h3M3 15h3M24 15h3" stroke="#bbb" stroke-width="1.4"/></g>';
+ const ground='<ellipse cx="100" cy="226" rx="70" ry="7" fill="rgba(0,0,0,.12)"/>';
+ const S={
+ jacket:`<path d="M60 40l28-10h24l28 10 30 28 14 130h-26l-10-108v120H52V90L42 198H16l14-130z" fill="${c}"/><path d="M140 40l30 28 14 130h-26l-10-108z" fill="${d}"/><path d="M88 30l12 22 12-22 8 6-20 34-20-34z" fill="${l}"/><path d="M100 70v140M52 120h96M52 196h96" stroke="${st}" stroke-dasharray="3 3"/><g fill="${l}">${[86,108,130,152,174].map(y=>`<circle cx="100" cy="${y}" r="3"/>`).join('')}</g><path d="M62 96h28l-2 12-12 4-12-4zM110 96h28l-2 12-12 4-12-4z" fill="${d}"/>`,
+ shirt:`<path d="M62 40l26-8h24l26 8 28 26 12 122h-24l-10-100v124H56V88L46 188H22l12-122z" fill="${c}"/><path d="M138 40l28 26 12 122h-24l-10-100z" fill="${d}"/><path d="M84 32l16 18 18-18 4 12-22 22-20-22z" fill="${l}" stroke="${d}"/><path d="M100 60v152" stroke="${d}"/><g fill="${d}">${[80,104,128,152,176,200].map(y=>`<circle cx="104" cy="${y}" r="2.4"/>`).join('')}</g><path d="M56 212h88l-30 6" stroke="${d}" fill="none"/>`,
+ knit:`<path d="M58 44l24-8h36l24 8 30 30 10 118h-24l-10-96v120H56V96L46 192H22l10-118z" fill="${c}"/><path d="M142 44l30 30 10 118h-24l-10-96z" fill="${d}"/><path d="M80 38q20 18 40 0" stroke="${l}" stroke-width="7" fill="none"/><path d="M56 202h88M22 186h24M158 186h24" stroke="${l}" stroke-width="8"/><g fill="${sh(c,-55)}"><circle cx="40" cy="140" r="4"/><circle cx="164" cy="120" r="3.5"/><circle cx="120" cy="150" r="3"/></g>`,
+ pants:`<path d="M60 26h80l12 190h-36l-16-140-16 140H48z" fill="${c}"/><path d="M100 76l16 140h36L140 26h-40z" fill="${d}" opacity=".35"/><path d="M60 26h80v12H60z" fill="${l}"/><path d="M100 38v38" stroke="${d}"/><g fill="${sh('#3a6cff',0)}" opacity=".5"><circle cx="76" cy="110" r="4"/><circle cx="128" cy="150" r="3"/><circle cx="70" cy="170" r="2.5"/></g><g fill="#f2c94c" opacity=".5"><circle cx="122" cy="96" r="3"/><circle cx="84" cy="190" r="4"/></g>`,
+ tabi:`<path d="M70 40h40v100l50 18q24 10 22 36v14H38l-2-30q0-12 10-16l24-10z" fill="${c}"/><path d="M110 40v100l50 18q24 10 22 36v14h-40z" fill="${d}" opacity=".5"/><path d="M150 168v40" stroke="${sh(c,30)}" stroke-width="3"/><rect x="38" y="200" width="30" height="20" fill="${d}"/><path d="M36 208h148" stroke="${l}"/>`,
+ high:`<path d="M60 50h44l8 70 50 24q22 10 22 38v18H36v-28l14-10z" fill="${c}"/><path d="M74 30h24l6 22H74z" fill="${l}"/><path d="M36 196h148v16H36z" fill="#f1f1ef"/><path d="M84 70l24 10M86 90l26 10M88 110l28 10" stroke="${l}" stroke-width="2"/><path d="M104 50l8 70 50 24q22 10 22 38v14h-40z" fill="${d}" opacity=".4"/>`,
+ low:`<path d="M30 160q4-30 40-36l40-10q26 14 56 22 20 6 20 30v16H30z" fill="${c}"/><path d="M30 182h156v16H30z" fill="#fafafa"/><path d="M60 132l60 34M120 120l40 22" stroke="${sh(c,-25)}" stroke-width="3"/><path d="M70 124h60" stroke="#c0392b" stroke-width="3" opacity=".7"/><path d="M110 114q26 14 56 22 20 6 20 30v16h-40z" fill="${d}" opacity=".25"/>`,
+ derby:`<path d="M28 170q2-26 34-32l50-12q30 2 52 18 20 12 20 26v12H28z" fill="${c}"/><path d="M28 182h158v12H28z" fill="${sh(c,-50)}"/><path d="M82 134q18 4 30 -8" stroke="${l}" stroke-width="2" fill="none"/><g fill="${l}"><circle cx="90" cy="132" r="2"/><circle cx="100" cy="128" r="2"/><circle cx="110" cy="124" r="2"/></g><path d="M112 126q30 2 52 18 20 12 20 26v12h-40z" fill="${d}" opacity=".35"/>`,
+ bag:`<path d="M70 86q0-34 30-34t30 34" stroke="${c}" stroke-width="10" fill="none"/><path d="M36 92h128l10 112H26z" fill="${c}"/><path d="M164 92l10 112h-40l-6-112z" fill="${d}"/><rect x="88" y="112" width="24" height="10" fill="${l}"/><path d="M36 104h128" stroke="${st}" stroke-dasharray="3 3"/>`,
+ pack:`<rect x="46" y="36" width="108" height="170" rx="30" fill="${c}"/><rect x="62" y="110" width="76" height="70" rx="14" fill="${d}"/><path d="M90 60l10 16 10-16z" fill="#e9e9e9"/><path d="M80 36q20-30 40 0" stroke="${c}" stroke-width="8" fill="none"/><path d="M62 120h76" stroke="${l}"/>`,
+ tote:`<path d="M66 82q0-50 34-50t34 50" stroke="#4a2f20" stroke-width="7" fill="none"/><path d="M34 80h132l-8 136H42z" fill="${c}"/><path d="M166 80l-8 136h-30l8-136z" fill="${d}" opacity=".4"/><rect x="88" y="100" width="24" height="12" fill="#4a2f20" opacity=".8"/>`,
+ belt:`<path d="M30 150q70-90 150-20" stroke="${c}" stroke-width="22" fill="none"/><rect x="18" y="128" width="40" height="44" rx="4" fill="none" stroke="#6e6a64" stroke-width="7"/><g fill="${l}"><circle cx="128" cy="102" r="3"/><circle cx="144" cy="108" r="3"/><circle cx="158" cy="116" r="3"/></g>`
+ };
+ return `<svg viewBox="0 0 200 240" aria-hidden="true">${ground}${S[t]||''}${t==='jacket'||t==='knit'||t==='shirt'?'':tagS}</svg>`;
+}
+
+
+/* ---------- negozio ---------- */
+const CFG=window.BLANK_CONFIG||{},REMOTE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(REMOTE)P=[];
+const $=s=>document.querySelector(s);
+const eur=n=>'€ '+n.toLocaleString('it-IT');
+let cat='tutto',cart=[];
+try{cart=JSON.parse(localStorage.getItem('bl-cart')||'[]').map(String).filter(id=>P.some(p=>p.id===id&&!p.sold))}catch(e){}
+const pic=p=>p.photo?`<img class="ph" src="${esc(p.photo)}" alt="${p.brand} ${p.name}" loading="lazy">`:art(p.t,p.c);
+const card=p=>`<button class="card ${p.sold?'sold':''}" data-id="${p.id}"><div class="img">${pic(p)}${p.sold?'<span class="badge">Venduto</span>':''}</div><div class="meta"><span class="brand">${p.brand}</span><span class="price">${eur(p.price)}</span><span class="name">${p.name}</span><span class="size">Taglia ${p.size} · ${p.cond}</span></div></button>`;
+const tabs=$('#tabs'),grid=$('#grid'),q=$('#q'),sizesEl=$('#sizes'),sort=$('#sort');
+const SIZES={abbigliamento:['XS','S','M','L','XL'],scarpe:Array.from({length:14},(_,i)=>String(35+i))};let sz='';
+function renderTabs(){tabs.innerHTML=CATS.map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
+ const list=SIZES[cat];sizesEl.hidden=!list;sizesEl.innerHTML=list?'<option value="">Tutte le taglie</option>'+list.map(v=>`<option value="${v}" ${v===sz?'selected':''}>Taglia ${v}</option>`).join(''):''}
+function render(){
+ const s=q.value.trim().toLowerCase();
+ let L=P.filter(p=>(cat==='tutto'||p.cat===cat)&&(!sz||p.size===sz)&&(!s||(p.brand+' '+p.name).toLowerCase().includes(s)));
+ if(sort.value==='up')L.sort((a,b)=>a.price-b.price);else if(sort.value==='down')L.sort((a,b)=>b.price-a.price);else L.sort((a,b)=>(a.sold?1:0)-(b.sold?1:0)||b.ord-a.ord);
+ $('#count').textContent=L.length===1?'1 prodotto':L.length+' prodotti';
+ grid.innerHTML=L.length?L.map(card).join(''):`<p class="empty">${sz?'Nessun prodotto disponibile in taglia '+sz+' al momento.':'Nessun prodotto con questi filtri.'}</p>`;
+}
+function latest(){$('#latest').innerHTML=P.filter(p=>!p.sold).sort((a,b)=>b.ord-a.ord).slice(0,4).map(card).join('')||'<p class="empty">Nuovi arrivi in arrivo.</p>'}
+function prodOptions(){$('#prod').innerHTML='<option value="">Nessuno</option>'+P.filter(p=>!p.sold).map(p=>`<option>${p.brand} – ${p.name}</option>`).join('')}
+latest();prodOptions();
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sz='';renderTabs();render()});
+sizesEl.addEventListener('change',()=>{sz=sizesEl.value;render()});
+[q,sort].forEach(el=>el.addEventListener('input',render));
+
+const veil=$('#veil'),pd=$('#pd'),cartEl=$('#cart');let lastFocus=null;
+function close(){[veil,pd,cartEl].forEach(x=>x.classList.remove('on'));document.body.style.overflow='';lastFocus?.focus()}
+function openSheet(el){lastFocus=document.activeElement;veil.classList.add('on');el.classList.add('on');document.body.style.overflow='hidden';el.querySelector('button')?.focus()}
+function product(id){const p=P.find(x=>x.id===id);const inCart=cart.includes(id);
+ pd.innerHTML=`<button class="x" aria-label="Chiudi">×</button><div class="in"><div class="pic">${pic(p)}</div><div class="txt">
+ <div class="brand">${p.brand}</div><h3>${p.name}</h3><div class="pr">${eur(p.price)}</div><p style="white-space:pre-line">${p.desc}</p>
+ <dl class="facts">${[['Taglia',p.size],['Stagione',p.season],['Condizioni',p.cond&&(p.score?`${p.cond} (${p.score}/10)`:p.cond)],['Composizione',p.comp]].filter(f=>f[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+ ${p.m&&Object.keys(p.m).length?`<table><thead><tr><th>Misura (in piano)</th><th>cm</th></tr></thead><tbody>${Object.entries(p.m).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>`:''}
+ <div class="btns"><button class="pbtn" id="add" ${p.sold?'disabled':''}>${p.sold?'Venduto':inCart?'Nel carrello':'Aggiungi al carrello'}</button><a class="pbtn ghost" href="#contatti" id="ask">Chiedi informazioni</a></div></div></div>`;
+ openSheet(pd);
+ pd.querySelector('.x').onclick=close;
+ pd.querySelector('#ask').onclick=()=>{close();setTimeout(()=>{$('#prod').value=`${p.brand} – ${p.name}`;$('#motivo').value='Informazioni su un prodotto'},50)};
+ const add=pd.querySelector('#add');add.onclick=()=>{if(!cart.includes(id)){cart.push(id);save()}add.textContent='Nel carrello'};
+}
+function save(){try{localStorage.setItem('bl-cart',JSON.stringify(cart))}catch(e){}const n=$('#cartN'),was=n.textContent;n.textContent=cart.length;n.hidden=!cart.length;$('#cartOpen').setAttribute('aria-label',cart.length?`Carrello, ${cart.length} ${cart.length===1?'articolo':'articoli'}`:'Carrello');if(was&&+was<cart.length){n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}}
+function showCart(){const L=cart.map(id=>P.find(p=>p.id===id));const tot=L.reduce((s,p)=>s+p.price,0);
+ cartEl.innerHTML=`<button class="x" aria-label="Chiudi">×</button><h3>Carrello</h3>${L.length?L.map(p=>`<div class="line"><div class="th">${pic(p)}</div><div><b>${p.brand}</b><small>${p.name} · ${p.size}</small></div><div style="text-align:right"><div>${eur(p.price)}</div><button class="rm" data-rm="${p.id}">Rimuovi</button></div></div>`).join('')+`<div class="tot"><span>Totale</span><span>${eur(tot)}</span></div><button class="pbtn" style="width:100%" id="go">Procedi all'ordine</button><p class="note" id="gonote" hidden>Il pagamento non è ancora collegato: nella versione finale qui andrà il checkout (es. Shopify o Stripe).</p>`:'<p class="note">Il carrello è vuoto.</p><a class="pbtn ghost" href="#prodotti" id="toShop">Vai ai prodotti</a>'}`;
+ cartEl.querySelector('.x').onclick=close;
+ cartEl.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart=cart.filter(i=>i!==b.dataset.rm);save();showCart()});
+ const g=cartEl.querySelector('#go');if(g)g.onclick=()=>cartEl.querySelector('#gonote').hidden=false;
+ const ts=cartEl.querySelector('#toShop');if(ts)ts.onclick=close;
+}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)product(c.dataset.id)});
+$('#cartOpen').onclick=()=>{showCart();openSheet(cartEl)};
+veil.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+renderTabs();render();save();
+
+/* ---------- prodotti dal gestionale (Supabase) ---------- */
+const normCat=v=>{v=String(v||'').toLowerCase();return /scarp|sneak|stival|sandal|mocass/.test(v)?'scarpe':/bors|zain|tote|pochette|bag/.test(v)?'borse':/access|cint|cappel|gioiel|anell|sciarp|occhial|portaf/.test(v)?'accessori':'abbigliamento'};
+const TYPE={abbigliamento:'jacket',scarpe:'low',borse:'bag',accessori:'belt'};
+const base=()=>CFG.supabaseUrl.replace(/\/$/,'');
+function photoUrl(v){if(Array.isArray(v))v=v[0];if(typeof v==='string'&&v.trim().startsWith('['))try{v=JSON.parse(v)[0]}catch(e){}
+ v=String(v||'').trim();if(!v)return '';if(/^(https:\/\/|data:image\/)/.test(v))return v;
+ return CFG.photoBucket?`${base()}/storage/v1/object/public/${CFG.photoBucket}/${v.replace(/^\//,'').split('/').map(encodeURIComponent).join('/')}`:''}
+const isSold=v=>v===true||/^(venduto|venduta|sold|si|sì|true|1)$/i.test(String(v??'').trim());
+async function loadRemote(){
+ const k=Object.assign({id:'id',brand:'marca',name:'nome',category:'categoria',size:'taglia',condition:'condizioni',price:'prezzo_previsto',description:'note',photo:'foto',sold:'venduto',published:'',created:'created_at'},CFG.columns||{});
+ grid.innerHTML=$('#latest').innerHTML='<p class="empty">Caricamento dei prodotti…</p>';
+ try{
+  let u=`${base()}/rest/v1/${encodeURIComponent(CFG.table||'prodotti_sito')}?select=*`;
+  if(k.published)u+=`&${k.published}=eq.true`;if(k.created)u+=`&order=${k.created}.desc`;
+  const r=await fetch(u,{headers:{apikey:CFG.supabaseAnonKey}});
+  if(!r.ok)throw new Error(r.status);
+  const rows=await r.json();
+  P=rows.map((x,i)=>{const cat=normCat(x[k.category]);return{id:String(x[k.id]),ord:rows.length-i,cat,t:TYPE[cat],c:'#1b1b1d',brand:esc(x[k.brand]),name:esc(x[k.name]),size:esc(x[k.size]||'Unica'),cond:esc(x[k.condition]),price:Number(String(x[k.price]??'').replace(',','.'))||0,desc:esc(x[k.description]),photo:photoUrl(x[k.photo]),sold:isSold(x[k.sold])}});
+  cart=cart.filter(id=>P.some(p=>p.id===id&&!p.sold));
+ }catch(e){P=[];grid.innerHTML=$('#latest').innerHTML='<p class="empty">Non riusciamo a caricare i prodotti in questo momento. Riprova tra poco.</p>';return}
+ renderTabs();render();latest();prodOptions();save();
+}
+if(REMOTE){document.querySelectorAll('.demo').forEach(e=>e.remove());loadRemote()}
+
+
+/* ---------- barra di ricerca ---------- */
+const sbar=$('#sbar'),sq=$('#sq'),sres=$('#sres'),slab=$('#slab');
+const row=p=>`<button data-sid="${p.id}"><span class="th">${pic(p)}</span><span><b>${p.brand}</b><small>${p.name} · ${p.size}${p.sold?' · Venduto':''}</small></span><span class="pr">${eur(p.price)}</span></button>`;
+function sRender(){const v=sq.value.trim().toLowerCase();
+ if(!v){slab.textContent='Ultimi arrivi';sres.innerHTML=P.filter(p=>!p.sold).sort((a,b)=>b.ord-a.ord).slice(0,4).map(row).join('');return}
+ const L=P.filter(p=>(p.brand+' '+p.name+' '+p.cat).toLowerCase().includes(v));
+ slab.textContent=L.length?(L.length===1?'1 risultato':L.length+' risultati'):'';
+ sres.innerHTML=L.length?L.slice(0,6).map(row).join('')+(L.length>6?`<button class="all" data-all="1">Vedi tutti i ${L.length} risultati</button>`:''):'<p class="snone">Nessun prodotto trovato.</p>'}
+function sOpen(){sbar.hidden=false;sq.value='';sRender();sq.focus()}
+function sClose(){sbar.hidden=true}
+function sAll(){q.value=sq.value;sClose();cat='tutto';renderTabs();render();if(location.hash!=='#prodotti')location.hash='prodotti'}
+$('#srchBtn').onclick=()=>sbar.hidden?sOpen():sClose();
+$('#sclose').onclick=sClose;
+sq.addEventListener('input',sRender);
+sq.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sAll()}if(e.key==='Escape')sClose()});
+sres.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){sAll();return}sClose();product(b.dataset.sid)});
+document.addEventListener('click',e=>{if(!sbar.hidden&&!e.target.closest('header'))sClose()});
+addEventListener('hashchange',sClose);
+
+/* ---------- modulo contatti ---------- */
+const cf=$('#cf'),okBox=$('#ok');
+const rules={nome:v=>v.trim()?'':'Inserisci il nome',cognome:v=>v.trim()?'':'Inserisci il cognome',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Inserisci un indirizzo email valido',tel:v=>!v.trim()||/^[+\d][\d\s./-]{5,}$/.test(v.trim())?'':'Numero non valido',motivo:v=>v?'':'Scegli un motivo',desc:v=>v.trim().length>=10?'':'Descrivi la richiesta (almeno 10 caratteri)'};
+const check=id=>{const el=$('#'+id),f=el.closest('.f'),m=rules[id](el.value);f.classList.toggle('bad',!!m);f.querySelector('.err').textContent=m;return !m};
+Object.keys(rules).forEach(id=>$('#'+id).addEventListener('blur',()=>check(id)));
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const bad=Object.keys(rules).filter(id=>!check(id));
+ const priv=$('#priv').checked;$('#priv').closest('.chk').style.color=priv?'':'var(--bad)';
+ if(bad.length||!priv){(bad.length?$('#'+bad[0]):$('#priv')).focus();okBox.hidden=true;return}
+ const show=(title,text)=>{okBox.hidden=false;okBox.innerHTML='';const b=document.createElement('b');b.textContent=title;const t=document.createElement('span');t.className='note';t.textContent=text;okBox.append(b,t)};
+ const name=$('#nome').value.trim();
+ if(!(REMOTE&&CFG.requestsTable)){show('Grazie, '+name+'. La richiesta è compilata correttamente.','Il modulo non è ancora collegato: va impostato in config.js.');return}
+ const btn=cf.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Invio in corso…';
+ const body={nome:name,cognome:$('#cognome').value.trim(),email:$('#email').value.trim(),telefono:$('#tel').value.trim()||null,motivo:$('#motivo').value,numero_ordine:$('#ordine').value.trim()||null,prodotto:$('#prod').value||null,descrizione:$('#desc').value.trim()};
+ fetch(`${CFG.supabaseUrl.replace(/\/$/,'')}/rest/v1/${encodeURIComponent(CFG.requestsTable)}`,{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})
+  .then(r=>{if(!r.ok)throw 0;cf.reset();show('Grazie, '+name+'. Richiesta inviata.',"Ti rispondiamo il prima possibile all'indirizzo email che ci hai lasciato.")})
+  .catch(()=>show('Invio non riuscito.','Controlla la connessione e riprova tra poco.'))
+  .finally(()=>{btn.disabled=false;btn.textContent='Invia richiesta'});
+});
+
+/* ---------- pagine ---------- */
+const views=['home','prodotti','chi-siamo','contatti'];
+function route(){let h=location.hash.slice(1);if(!views.includes(h))h='home';
+ views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===h));
+ document.querySelectorAll('header nav a,#mnav a').forEach(a=>{if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=h==='home'?'Blank Label':({prodotti:'Prodotti','chi-siamo':'Chi siamo',contatti:'Contatti'})[h]+' · Blank Label';
+ window.scrollTo(0,0);
+}
+const mnav=$('#mnav'),mbtn=$('#menuBtn');
+function menu(open){mnav.classList.toggle('on',open);mbtn.setAttribute('aria-expanded',open);mbtn.setAttribute('aria-label',open?'Chiudi menu':'Apri menu');document.body.style.overflow=open?'hidden':''}
+mbtn.onclick=()=>{menu(!mnav.classList.contains('on'))};
+mnav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('hashchange',()=>{close();menu(false);route()});route();
+
+/* ---------- rotazione fotografica del blazer ---------- */
+const stage=$('#stage'),hero=$('#hero'),vw=$('#views'),V=[$('#v0'),$('#v1'),$('#v2')],lbl=$('#lbl'),caps=[$('#c3')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ss=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+const mix=(a,b,k)=>a+(b-a)*k;
+const win=(p,a,b,c,d)=>p<a||p>d?0:p<b?ss((p-a)/(b-a)):p<=c?1:1-ss((p-c)/(d-c));
+const b3=(a,b,c,d,u)=>{const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d};
+const SPOT={x:.4997,y:.1971,w:.1076};
+let px=0,py=0,tx=0,ty=0,vis=true,ps=0;
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1});
+stage.addEventListener('pointerleave',()=>{tx=0;ty=0});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
+const t0=performance.now();
+function frame(){
+ requestAnimationFrame(frame);if(!vis)return;
+ const t=reduce?0:(performance.now()-t0)/1000;
+ const r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ ps+=(p-ps)*(reduce?1:.08);if(Math.abs(p-ps)<1e-4)ps=p;
+ px+=(tx-px)*.05;py+=(ty-py)*.05;
+ // due giri di 90°: retro -> lato -> fronte
+ const k1=ss((ps-.12)/.26),k2=ss((ps-.42)/.26);
+ const f1=ss((k1-.3)/.4),f2=ss((k2-.3)/.4);
+ const A=24;
+ V[0].style.opacity=1-f1;V[0].style.transform=`translateX(${-k1*3}%) rotateY(${-k1*A}deg) scale(${1-k1*.02})`;
+ V[1].style.opacity=f1*(1-f2);V[1].style.transform=`translateX(${(1-k1)*3-k2*3}%) rotateY(${(1-k1)*A-k2*A}deg) scale(${1-.02*(1-k1)-.02*k2})`;
+ V[2].style.opacity=f2;V[2].style.transform=`translateX(${(1-k2)*3}%) rotateY(${(1-k2)*A}deg) scale(${1-(1-k2)*.02})`;
+ const z=mix(1.05,1,ss(ps/.8));
+ const E=ss((ps-.8)/.12),mob=innerWidth<=820;
+ vw.style.transform=`translateY(${-E*(mob?14:17)}%) scale(${z*(1-E*(mob?.12:.3))}) rotateX(${py*-1.5}deg) rotateY(${px*2}deg)`;
+ // etichetta: parte a destra, gira intorno al capo e si posa nel colletto
+ const S=stage.getBoundingClientRect(),B=vw.getBoundingClientRect(),W=B.width,H=B.height,L=B.left-S.left,T=B.top-S.top;
+ const u=ss((ps-.16)/.62),fw=SPOT.w*W;
+ const tgx=L+SPOT.x*W,tgy=T+SPOT.y*H;
+ const sx=Math.min(L+W*.97,S.width-fw*1.3)+px*30,sy=T+H*.34+py*24+Math.sin(t*1.2)*8*(1-u);
+ const x=b3(sx,sx+W*.14,tgx-W*.42,tgx,u),y=b3(sy,sy+H*.3,tgy-H*.2,tgy,u);
+ const sc=mix(2.3,1,u)*(1+.22*Math.sin(Math.PI*u));
+ const ry=(1-u)*(16*Math.sin(t*1.1)+px*22)+360*u,rx=(1-u)*(12*Math.sin(t*.7)-py*14),rz=(1-u)*(-7+6*Math.sin(t*.8));
+ lbl.style.width=fw+'px';
+ lbl.style.transform=`translate(${x-fw/2}px,${y-lbl.offsetHeight/2}px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc},${sc*mix(1,.93,u)})`;
+ const c=caps[0],o=ss((ps-.84)/.1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*30}px)`;c.style.pointerEvents=o>.6?'auto':'none';
+}
+/* ---------- giacca 3D ricostruita dalle foto ---------- */
+const HULL={"y0":0.13,"y1":0.875,"r":[[0.4332,0.5668,0.4332,0.4529],[0.4255,0.5741,0.4287,0.4687],[0.4197,0.5798,0.4249,0.4815],[0.4145,0.5848,0.4212,0.4925],[0.4085,0.5908,0.4176,0.5025],[0.4018,0.5976,0.414,0.5111],[0.3948,0.6043,0.4106,0.5188],[0.3867,0.6122,0.4072,0.5259],[0.3754,0.6234,0.4032,0.5324],[0.3606,0.6383,0.3986,0.5386],[0.3446,0.6544,0.3939,0.5447],[0.3291,0.6704,0.3892,0.5507],[0.3132,0.6866,0.3846,0.5567],[0.2964,0.7038,0.3802,0.5626],[0.2793,0.7212,0.3762,0.5677],[0.263,0.7374,0.3725,0.5723],[0.2474,0.7536,0.3688,0.5768],[0.2323,0.7694,0.365,0.5814],[0.2202,0.7807,0.3616,0.5857],[0.2145,0.7855,0.3585,0.59],[0.2133,0.7868,0.3557,0.5945],[0.2125,0.7877,0.353,0.5988],[0.2108,0.789,0.3502,0.603],[0.209,0.7904,0.3478,0.6072],[0.2076,0.7918,0.3457,0.6111],[0.2061,0.7934,0.3438,0.615],[0.2043,0.7951,0.3418,0.6189],[0.2026,0.7967,0.34,0.6225],[0.2011,0.7981,0.3382,0.6261],[0.1996,0.7997,0.3366,0.6296],[0.1982,0.8012,0.3352,0.633],[0.1968,0.8027,0.3337,0.6364],[0.1953,0.8041,0.3323,0.6397],[0.1941,0.8054,0.3313,0.6427],[0.1929,0.8065,0.3303,0.6456],[0.1918,0.8075,0.3293,0.6485],[0.1906,0.8084,0.3285,0.6513],[0.1895,0.8094,0.3277,0.6541],[0.1885,0.8104,0.3271,0.6568],[0.1876,0.8112,0.3264,0.6592],[0.1866,0.8122,0.3257,0.6616],[0.1856,0.8132,0.3252,0.664],[0.1848,0.8141,0.3249,0.6661],[0.1838,0.8151,0.3246,0.6681],[0.1828,0.8161,0.3242,0.67],[0.1819,0.8169,0.3239,0.6717],[0.1811,0.8179,0.3236,0.6732],[0.1802,0.8189,0.3233,0.6747],[0.1794,0.8198,0.3231,0.6761],[0.1787,0.8206,0.323,0.6775],[0.1779,0.8215,0.3228,0.6789],[0.1771,0.8223,0.3228,0.6801],[0.1762,0.8232,0.3227,0.6812],[0.1752,0.8241,0.3226,0.6821],[0.1742,0.8248,0.3225,0.6831],[0.1735,0.8255,0.3226,0.6841],[0.1728,0.8263,0.3226,0.6851],[0.1719,0.8272,0.3226,0.6859],[0.1712,0.8281,0.3227,0.6869],[0.1707,0.8288,0.3228,0.6878],[0.1701,0.8293,0.323,0.6886],[0.1695,0.8301,0.3231,0.6894],[0.1688,0.8309,0.3231,0.6901],[0.168,0.8316,0.3233,0.6909],[0.1672,0.8323,0.3236,0.6916],[0.1665,0.8332,0.3238,0.6923],[0.1657,0.8339,0.324,0.693],[0.1648,0.8346,0.3241,0.6937],[0.164,0.8356,0.3243,0.6943],[0.1632,0.8366,0.3244,0.6949],[0.1625,0.8373,0.3245,0.6953],[0.1617,0.838,0.3246,0.6954],[0.1608,0.8389,0.3247,0.6952],[0.16,0.8396,0.3248,0.6948],[0.1591,0.8403,0.3247,0.6939],[0.1582,0.8412,0.3246,0.6927],[0.1575,0.8419,0.3246,0.6914],[0.157,0.8425,0.3247,0.69],[0.1564,0.843,0.3248,0.6884],[0.1557,0.8438,0.3246,0.6869],[0.1548,0.8446,0.3243,0.6859],[0.1541,0.8453,0.3242,0.6853],[0.1535,0.8459,0.3242,0.6849],[0.1528,0.8465,0.3241,0.6847],[0.1521,0.847,0.3239,0.6847],[0.1515,0.8476,0.3236,0.6849],[0.1508,0.8482,0.3233,0.6851],[0.1501,0.8489,0.3231,0.6854],[0.1495,0.8497,0.323,0.6858],[0.149,0.8505,0.3227,0.6861],[0.1484,0.851,0.3223,0.6866],[0.1478,0.8516,0.3221,0.687],[0.1473,0.8522,0.3218,0.6875],[0.1467,0.8527,0.3215,0.688],[0.1461,0.8533,0.3211,0.6884],[0.1455,0.8539,0.3207,0.6887],[0.145,0.8545,0.3203,0.6892],[0.1445,0.855,0.3199,0.6898],[0.1443,0.8556,0.3196,0.6904],[0.1438,0.8562,0.319,0.6909],[0.1433,0.8567,0.3183,0.6914],[0.1427,0.8572,0.3176,0.6916],[0.1421,0.8574,0.3171,0.692],[0.1416,0.8579,0.3165,0.6924],[0.141,0.8584,0.316,0.6926],[0.1406,0.859,0.3156,0.6929],[0.1403,0.8596,0.3151,0.6932],[0.1398,0.86,0.3146,0.6935],[0.1393,0.8603,0.3141,0.6938],[0.1387,0.8607,0.3137,0.6941],[0.1381,0.8613,0.3134,0.6943],[0.1376,0.8619,0.3129,0.6946],[0.1371,0.8624,0.3124,0.6948],[0.1368,0.8629,0.3121,0.6951],[0.1364,0.8632,0.3116,0.6954],[0.136,0.8636,0.3111,0.6957],[0.1357,0.8642,0.3105,0.6958],[0.1354,0.8647,0.3099,0.6961],[0.1351,0.8652,0.3094,0.6963],[0.1348,0.8653,0.309,0.6963],[0.1346,0.8654,0.3085,0.6963],[0.1341,0.866,0.3079,0.6964],[0.1333,0.8669,0.3074,0.6966],[0.1321,0.8674,0.307,0.6968],[0.1309,0.868,0.3066,0.6969],[0.1299,0.8687,0.3062,0.6969],[0.1294,0.869,0.3057,0.6969],[0.129,0.8694,0.3053,0.6968],[0.1287,0.87,0.3049,0.6967],[0.1286,0.8703,0.3044,0.6966],[0.1284,0.8707,0.304,0.6963],[0.1284,0.871,0.3036,0.6961],[0.1283,0.8711,0.3031,0.6956],[0.1277,0.8717,0.3025,0.695],[0.127,0.8726,0.3019,0.6943],[0.1264,0.8734,0.3014,0.6934],[0.1257,0.8741,0.3007,0.6918],[0.1251,0.8744,0.3002,0.6891],[0.1271,0.868,0.3024,0.6858],[0.1618,0.8292,0.3076,0.6829],[0.2247,0.771,0.311,0.6809],[0.255,0.7453,0.3126,0.6788],[0.2549,0.7453,0.3173,0.6762],[0.2563,0.7437,0.3265,0.6728],[0.261,0.7387,0.3397,0.668],[0.269,0.7299,0.3574,0.6593],[0.2814,0.7165,0.3836,0.6445],[0.3024,0.6949,0.4155,0.6304],[0.3356,0.6631,0.4539,0.6035],[0.379,0.6244,0.512,0.5377]]};
+function start3d(){
+ if(!window.THREE)return false;
+ const cv=$('#gl');let R;
+ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});if(!R.getContext())return false}catch(e){return false}
+ stage.classList.add('is3d');
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x000000,1);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,100),FW=3,FH=4,T=Math.tan(14*Math.PI/180);
+ // volume: per ogni riga una sezione a superellisse dentro i limiti di fronte e lato
+ const M=HULL.r.length,NS=180,EXP=2.6,pos=[],idx=[],row=i=>{const [xl,xr,zl,zr]=HULL.r[i];return{cx:((xl+xr)/2-.5)*FW,ax:(xr-xl)/2*FW,cz:((zl+zr)/2-.5)*FW,az:(zr-zl)/2*FW,y:(.5-(HULL.y0+i/(M-1)*(HULL.y1-HULL.y0)))*FH}};
+ const sp=(c)=>Math.sign(c)*Math.pow(Math.abs(c),2/EXP);
+ for(let i=0;i<M;i++){const q=row(i);for(let j=0;j<=NS;j++){const th=j/NS*Math.PI*2;pos.push(q.cx+q.ax*sp(Math.cos(th)),q.y,q.cz+q.az*sp(Math.sin(th)))}}
+ for(let i=0;i<M-1;i++)for(let j=0;j<NS;j++){const a=i*(NS+1)+j,b=a+NS+1;idx.push(a,a+1,b,a+1,b+1,b)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+ {const n=g.attributes.normal,mid=Math.floor(M/2)*(NS+1);if(n.getX(mid)<0){for(let k=0;k<idx.length;k+=3){const t=idx[k+1];idx[k+1]=idx[k+2];idx[k+2]=t}g.setIndex(idx);g.computeVertexNormals()}
+  for(let i=0;i<M;i++){const a=i*(NS+1),b=a+NS,x=(n.getX(a)+n.getX(b))/2,y=(n.getY(a)+n.getY(b))/2,z=(n.getZ(a)+n.getZ(b))/2;n.setXYZ(a,x,y,z);n.setXYZ(b,x,y,z)}}
+ const mgr=new THREE.LoadingManager(),tl=new THREE.TextureLoader(mgr),an=R.capabilities.getMaxAnisotropy();let ready=false;
+ mgr.onLoad=()=>{ready=true;cv.classList.add('ready')};
+ const tx2=s=>{const t=tl.load(s);t.anisotropy=an;t.minFilter=THREE.LinearMipmapLinearFilter;return t};
+ const mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{tF:{value:tx2('v-front.jpg')},tB:{value:tx2('t-back.jpg')},tR:{value:tx2('t-sr.jpg')},tL:{value:tx2('t-sl.jpg')},FW:{value:FW},FH:{value:FH}},
+  vertexShader:`varying vec3 vP,vN,vWN,vV;void main(){vP=position;vN=normal;vec4 w=modelMatrix*vec4(position,1.);vWN=normalize(mat3(modelMatrix)*normal);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`uniform sampler2D tF,tB,tR,tL;uniform float FW,FH;varying vec3 vP,vN,vWN,vV;
+  void main(){if(!gl_FrontFacing){gl_FragColor=vec4(vec3(.01),1.);return;}
+   vec3 n=normalize(vN);float v=vP.y/FH+.5;
+   float wF=pow(max(n.z,0.),4.),wB=pow(max(-n.z,0.),4.),wR=pow(max(-n.x,0.),4.),wL=pow(max(n.x,0.),4.),s=wF+wB+wR+wL+1e-5;
+   vec3 c=(texture2D(tF,vec2(vP.x/FW+.5,v)).rgb*wF+texture2D(tB,vec2(-vP.x/FW+.5,v)).rgb*wB+texture2D(tR,vec2(vP.z/FW+.5,v)).rgb*wR+texture2D(tL,vec2(-vP.z/FW+.5,v)).rgb*wL)/s;
+   vec3 N=normalize(vWN);float d=max(dot(N,normalize(vec3(.35,.5,.8))),0.),rim=1.-max(dot(N,normalize(vV)),0.);
+   c*=(.86+.26*d)*mix(1.,.5,pow(rim,2.2));
+   gl_FragColor=vec4(c,1.);}`});
+ const jacket=new THREE.Mesh(g,mat);scene.add(jacket);
+ // etichetta
+ const LW=SPOT.w*FW,lg=new THREE.PlaneGeometry(LW,LW*565/1024,16,10),base=lg.attributes.position.array.slice();
+ const lt=tx2('label.webp');const label=new THREE.Mesh(lg,new THREE.MeshBasicMaterial({map:lt,transparent:true,alphaTest:.25,side:THREE.DoubleSide,color:0xe4e4e0}));scene.add(label);
+ const li=Math.round(((SPOT.y-HULL.y0)/(HULL.y1-HULL.y0))*(M-1)),lq=row(Math.max(0,Math.min(M-1,li)));
+ const tgt=new THREE.Vector3((SPOT.x-.5)*FW,(.5-SPOT.y)*FH,lq.cz+lq.az+.02);
+ let asp=1;const size=()=>{const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;R.setSize(W,H,false);asp=W/H;cam.aspect=asp;cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(stage);size();
+ const Y=new THREE.Vector3(0,1,0),W3=new THREE.Vector3(),qA=new THREE.Quaternion(),qS=new THREE.Quaternion(),eu=new THREE.Euler();
+ function loop(){
+  requestAnimationFrame(loop);if(!vis||!ready)return;
+  const t=reduce?0:(performance.now()-t0)/1000;
+  const r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  ps+=(p-ps)*(reduce?1:.075);if(Math.abs(p-ps)<1e-4)ps=p;
+  px+=(tx-px)*.05;py+=(ty-py)*.05;
+  const a=ss((ps-.1)/.6),Z=ss((ps-.06)/.66),u=ss((ps-.14)/.64),E=ss((ps-.8)/.12),mob=asp<.9;
+  // inquadratura: parte stretta sulla metà alta del retro, si allarga sul capo intero
+  const d0=Math.max(FH*.56/(2*T),FW*(mob?.42:.95)/(2*T*asp)),d1=Math.max(FH*1.05/(2*T),FW*1.35/(2*T*asp)),d=mix(d0,d1,Z)*(1+E*(mob?.12:.42));
+  const ly=mix(FH*.2,-FH*.02,Z)-E*FH*(mob?.14:.2);
+  cam.position.set(px*.25,ly+.15-py*.15,d);cam.lookAt(0,ly,0);
+  jacket.rotation.y=Math.PI*(1-a)+px*.2+Math.sin(t*.45)*.05*(1-a);jacket.rotation.x=py*.04;jacket.updateMatrixWorld();
+  const hw=d*T*asp,sx=Math.min(FW*.62,hw*.72)+px*.25,sy=mix(FH*.2,ly,0)+FH*.02-py*.15+Math.sin(t*1.1)*.04*(1-u);
+  W3.copy(tgt);jacket.localToWorld(W3);
+  label.position.set(b3(sx,sx+FW*.42,-FW*.62,W3.x,u),b3(sy,sy-FH*.22,FH*.5,W3.y,u),b3(.6,1.5,1.6,W3.z,u));
+  qA.setFromEuler(eu.set((1-u)*(.18*Math.sin(t*.7)-py*.3),(1-u)*(-.35+.25*Math.sin(t*.9)+px*.45),(1-u)*(-.1+.08*Math.sin(t*.8))));
+  label.quaternion.copy(qA).slerp(jacket.quaternion,u).multiply(qS.setFromAxisAngle(Y,Math.PI*2*u));
+  const s=mix(1.5,1,u)*(1+.2*Math.sin(Math.PI*u));label.scale.set(s,s*mix(1,.93,u),1);
+  const amp=.026*(1-u),pa=lg.attributes.position;
+  for(let i=0;i<pa.count;i++){const bx=base[i*3],by=base[i*3+1];pa.array[i*3+2]=amp*Math.sin(bx*14+t*3)+amp*.6*Math.cos(by*18+t*2)}
+  pa.needsUpdate=true;
+  const c=caps[0],o=ss((ps-.84)/.1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*30}px)`;c.style.pointerEvents=o>.6?'auto':'none';
+  R.render(scene,cam);
+ }
+ loop();return true;
+}
+if(!start3d())frame();
+}
+</script>
+</body>
+</html>
