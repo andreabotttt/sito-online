@@ -161,7 +161,7 @@ nav a[aria-current=page]{color:#000;font-weight:600}
 .hx-f{position:absolute;inset:0;margin:0;overflow:hidden;will-change:transform,clip-path;background:#000}
 .hx-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .hx-f.fit img{object-fit:contain}
-.hx-lab{background:radial-gradient(ellipse at 50% 45%,#1c1c1e,#000 70%)}.hx-lab img{inset:auto;left:50%;top:50%;width:min(54vh,80vw);height:auto;translate:-50% -50%;object-fit:fill;filter:drop-shadow(0 28px 50px rgba(0,0,0,.65))}
+.hx-lab{background:radial-gradient(ellipse at 50% 45%,#1c1c1e,#000 70%)}.hx-lab img{inset:auto;left:50%;top:50%;width:min(54vh,80vw,42vw);height:auto;translate:-50% -50%;object-fit:fill;filter:drop-shadow(0 28px 50px rgba(0,0,0,.65))}
 @media(max-width:820px){.hx-lab img{top:40%}}
 .hx-f.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.12) 45%,rgba(0,0,0,.38))}
 .hx-3{clip-path:inset(100% 0 0 0)}.hx-3 canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -212,6 +212,12 @@ nav a[aria-current=page]{color:#000;font-weight:600}
 .hx-auto{position:absolute;left:0;right:0;top:36px;margin:0;text-align:center;z-index:6;pointer-events:none;color:#f5f5f7;font:500 10.5px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .4s}
 .hx-prog.on+.hx-auto{animation:hxBreath 2.4s ease-in-out infinite}
 @keyframes hxBreath{0%,100%{opacity:.25}50%{opacity:.85}}
+.hx-skip{all:unset;cursor:pointer;position:absolute;right:max(3vw,20px);bottom:clamp(24px,4vh,40px);z-index:7;display:inline-flex;align-items:center;gap:10px;padding:10px 0;color:#f5f5f7;font:600 11px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.75;transition:opacity .3s}
+.hx-skip svg{width:20px;height:11px;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.hx-skip:hover,.hx-skip:focus-visible{opacity:1}.hx-skip:hover svg{transform:translateX(5px)}
+.hx-skip::after{content:"";position:absolute;left:0;right:30px;bottom:4px;height:1px;background:currentColor;opacity:.5}
+.stage.hx-done .hx-skip{opacity:0;pointer-events:none;visibility:hidden}
+@media(max-width:820px){.hx-skip{top:50px;bottom:auto;right:22px;font-size:9.5px;letter-spacing:.16em}}
 @media(max-width:820px){.hx-auto{font-size:9px;letter-spacing:.16em;top:34px}}
 @media(max-width:820px){.hx-end p.lead{white-space:normal;text-wrap:balance;max-width:34ch}.hx-t1{top:auto;bottom:122px;left:22px;right:22px;translate:none;font-size:min(8vw,40px)}.hx-lab img{top:38%!important;width:min(74vw,46vh)!important}.hero-hint-m,#hero .scrollhint{bottom:14px!important}#hero .scrollhint i{height:26px}#hero .scrollhint{gap:8px;font-size:9.5px;letter-spacing:.14em}#hero .scrollhint span{max-width:none;white-space:nowrap}.hx-man{left:22px;right:22px;bottom:150px;font-size:17px}.hx-handle{left:22px;right:auto;bottom:112px;font-size:17px}.hx-cap{flex-direction:column;gap:6px;align-items:center;text-align:center}.hx-cap span:last-child{text-align:center}.hx-end{flex-direction:column!important;justify-content:center!important;align-items:center;text-align:center;gap:22px;padding-top:10px}.hx-endtxt{align-items:center;flex:none}.hx-picks{width:100%}.hx-pk{text-align:left}</style>
 <section id="hero" aria-label="Introduction">
@@ -229,7 +235,7 @@ nav a[aria-current=page]{color:#000;font-weight:600}
       </div>
       <button type="button" class="hx-replay" id="hxReplay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M12 1.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay the animation</button>
     </div>
-    <div class="hx-prog" id="hxProg" aria-hidden="true"><i></i></div><p class="hx-auto" aria-hidden="true">Automatic animation · no need to scroll</p>
+    <div class="hx-prog" id="hxProg" aria-hidden="true"><i></i></div><p class="hx-auto" aria-hidden="true">Automatic animation · no need to scroll</p><button type="button" class="hx-skip" id="hxSkip">Skip animation<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <div class="scrollhint" id="scrollhint" aria-hidden="true"><span>Scroll to enter and start the animation</span><i></i></div>
   </div>
 </section>
@@ -371,26 +377,28 @@ nav a[aria-current=page]{color:#000;font-weight:600}
 .kick{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 22px;display:flex;align-items:center;gap:10px}
 .kick::before{content:"";width:22px;height:1px;background:currentColor}
 .stmt{font-family:Archivo,Inter,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0;max-width:20ch;text-wrap:balance}
-.card{all:unset;cursor:pointer;display:block;border-radius:14px}
+.card{all:unset;cursor:pointer;display:block;min-width:0}
 .card:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.card .img{position:relative;aspect-ratio:4/5;background:var(--card);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.card .img{position:relative;aspect-ratio:3/4;background:light-dark(#f4f4f4,#1c1c1e);border-radius:0;overflow:hidden;display:grid;place-items:center}
 .card .img svg{width:78%;height:78%;transition:transform .4s}
 img.ph{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 /* foto su fondo bianco: il bianco sparisce e il pezzo si fonde con il sito */
 img.ph:not(.cut){mix-blend-mode:multiply;filter:brightness(1.04) contrast(1.03)}
 .card .img:has(img.ph),.line .th:has(img.ph),#pd .pic:has(img.ph){background:light-dark(#fff,#f2f2f1)}
-.card .img img.ph{object-fit:contain;padding:7%}
+.card .img img.ph{object-fit:contain;padding:12%}
+.card .img:has(img.ph){background:light-dark(#f4f4f4,#1c1c1e)!important}
 .pgal .main img.ph{mix-blend-mode:normal}.pgal .main:has(img.ph:not(.cut):not(.nocut)){background:light-dark(#fff,#f2f2f1)}.pgal .main:has(img.ph:not(.cut):not(.nocut)) img.ph{mix-blend-mode:multiply}.pgal .main img.ph.nocut{object-fit:cover;padding:0;mix-blend-mode:normal;filter:none}
 :is(.card .img,.line .th,#pd .pic):has(img.ph.cut){background:transparent}img.ph.cut{mix-blend-mode:normal}.card:hover img.ph{transform:scale(1.03)}#pd .pic img.ph{max-height:80vh;object-fit:contain}
 .card:hover .img svg{transform:scale(1.04)}
-.card .meta{padding:12px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
-.card .brand{font-weight:600;font-size:15px}
-.card .name,.card .size{color:var(--mute);font-size:14px;grid-column:1}
-.card .price{font-weight:500;color:var(--ink);white-space:nowrap;grid-row:1;grid-column:2;text-align:right}
+.card .meta{padding:14px 0 0;display:flex;flex-direction:column;gap:3px}
+.card .brand{font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .name{color:var(--mute);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .price{font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap;margin-top:2px}
+.card .size{color:var(--mute);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 .sold .img{opacity:.55}
-.badge{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 10px;border-radius:999px}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:0}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
-@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .meta{grid-template-columns:1fr}.card .price{grid-row:auto;grid-column:1;text-align:left}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;margin-inline:-6px}.card .brand,.card .name,.card .price{font-size:14px}.card .size{font-size:10.5px}.card .meta{padding:12px 2px 0}}
 </style>
 <div class="bk"><div class="wrap"><a class="pback" href="#home" data-back>← Back</a></div></div>
 <section class="band"><div class="wrap">
@@ -892,7 +900,7 @@ const COND={ottime:'Excellent',ottimo:'Excellent',ottima:'Excellent',buone:'Good
 let cat='tutto',cart=[];
 try{cart=JSON.parse(localStorage.getItem('bl-cart')||'[]').map(String).filter(id=>P.some(p=>p.id===id&&!p.sold))}catch(e){}
 const pic=p=>p.photo?`<img class="ph" src="${esc(p.photo)}" alt="${p.brand} ${p.name}" loading="lazy">`:art(p.t,p.c);
-const card=p=>`<button class="card ${p.sold?'sold':''}" data-id="${p.id}"><div class="img">${pic(p)}${p.sold?'<span class="badge">Sold</span>':''}</div><div class="meta"><span class="brand">${p.brand}</span><span class="price">${eur(p.price)}</span><span class="name">${p.name}</span><span class="size">Size ${p.size} · ${condEN(p.cond)}</span></div></button>`;
+const card=p=>`<button class="card ${p.sold?'sold':''}" data-id="${p.id}"><div class="img">${pic(p)}${p.sold?'<span class="badge">Sold</span>':''}</div><div class="meta"><span class="brand">${p.brand}</span><span class="name">${p.name}</span><span class="price">${eur(p.price)}</span><span class="size">${/^(unica|one size|taglia unica)$/i.test(p.size)?'One size':'Size '+p.size} · ${condEN(p.cond)}</span></div></button>`;
 const grid=$('#grid'),q=$('#q'),fbar=$('#fbar');let SORT='new';
 const SIZES={abbigliamento:['XS','S','M','L','XL'],scarpe:Array.from({length:14},(_,i)=>String(35+i))};let sz='';
 const CHK='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1336,23 +1344,34 @@ const rng=(p,a,b)=>(p-a)/(b-a);
  function type(k,fade){const n=Math.round(k*TT);if(n!==tyN){tyN=n;let acc=0,cur=null;TY.forEach(x=>{const c=Math.max(0,Math.min(x.t.length,n-acc));acc+=x.t.length;x.el.firstChild.textContent=x.t.slice(0,c);x.el.lastChild.textContent=x.t.slice(c);x.el.classList.remove('cur');if(c>0)cur=x.el});if(cur)cur.classList.add('cur')}
   $('#hxCap').style.opacity=fade;E.hd.style.opacity=fade}
  const i1=E.f1.querySelector('img');
- const GN=52,GC=$('#hxGiro'),GX=GC.getContext('2d'),GS=[...Array(Math.ceil(GN/8)).keys()].map(i=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{gLast='';last=-1})};im.src=`archivio-giro-${i}.webp`;return im});let gLast='';
- function giro(k,sc){const dpr=Math.min(devicePixelRatio||1,2),cw=GC.clientWidth,ch=GC.clientHeight;if(!cw)return;
+ const GN=52,FW=1200,FH=1065,GC=$('#hxGiro'),GX=GC.getContext('2d'),FR=new Array(GN);let gLast='',FT=0;
+ /* frame singoli già ridimensionati: niente ridimensionamento pesante a ogni fotogramma (era la causa del lag) */
+ const gSize=()=>{const cw=GC.clientWidth||innerWidth,ch=GC.clientHeight||innerHeight,h=cw/ch<.9?Math.min(ch*.78,cw*1.18*FH/FW):Math.min(ch*.88,cw*.92*FH/FW);return Math.min(FH,Math.round(h*Math.min(devicePixelRatio||1,1.6)))};
+ const bake=(im,i)=>{if(!FT)FT=gSize();const th=FT,tw=Math.round(th*FW/FH);let q=0;
+  const step=()=>{const idx=i*8+q;if(q>7||idx>=GN){im.src='';return}
+   const c=document.createElement('canvas');c.width=tw;c.height=th;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+   x.drawImage(im,(q&3)*FW,(q>>2)*FH,FW,FH,0,0,tw,th);FR[idx]=c;q++;gLast='';last=-1;setTimeout(step,0)};step()};
+ const gLoad=i=>{const im=new Image();im.decoding='async';im.onload=()=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>bake(im,i));im.onerror=()=>setTimeout(()=>gLoad(i),1500);im.src=`archivio-giro-${i}.webp`};
+ for(let i=0;i<Math.ceil(GN/8);i++)gLoad(i);
+ const near=n=>{if(FR[n])return n;for(let d=1;d<GN;d++){if(FR[n-d])return n-d;if(FR[n+d])return n+d}return -1};
+ function giro(k,sc){const dpr=Math.min(devicePixelRatio||1,1.6),cw=GC.clientWidth,ch=GC.clientHeight;if(!cw)return;
   if(GC.width!==Math.round(cw*dpr)){GC.width=Math.round(cw*dpr);GC.height=Math.round(ch*dpr);gLast=''}
-  const fi=k*(GN-1),n=Math.floor(fi),fr=fi-n,key=fi.toFixed(2)+'|'+sc.toFixed(3)+'|'+cw;if(key===gLast)return;gLast=key;
-  const fw=1200,fh=1065,h=(cw/ch<.9?Math.min(ch*.78,cw*1.18*fh/fw):Math.min(ch*.88,cw*.92*fh/fw))*sc,w=h*fw/fh,ok=i=>GS[i>>3].complete&&GS[i>>3].naturalWidth,put=i=>{const q=i&7;GX.drawImage(GS[i>>3],(q&3)*fw,(q>>2)*fh,fw,fh,(cw-w)/2,(ch-h)/2+ch*.02,w,h)};if(!ok(n))return;
-  GX.setTransform(dpr,0,0,dpr,0,0);GX.fillStyle='#000';GX.fillRect(0,0,cw,ch);GX.imageSmoothingQuality='high';
-  put(n);const n2=Math.min(GN-1,n+1);if(fr>.02&&n2!==n&&ok(n2)){GX.globalAlpha=fr;put(n2);GX.globalAlpha=1}}
+  const fi=k*(GN-1),n0=Math.floor(fi),fr=fi-n0,key=fi.toFixed(2)+'|'+sc.toFixed(3)+'|'+cw;if(key===gLast)return;
+  const n=near(n0);if(n<0)return;gLast=key;
+  const h=(cw/ch<.9?Math.min(ch*.78,cw*1.18*FH/FW):Math.min(ch*.88,cw*.92*FH/FW))*sc,w=h*FW/FH,put=i=>GX.drawImage(FR[i],(cw-w)/2,(ch-h)/2+ch*.02,w,h);
+  GX.setTransform(dpr,0,0,dpr,0,0);GX.fillStyle='#000';GX.fillRect(0,0,cw,ch);GX.imageSmoothingQuality='medium';
+  put(n);const n2=Math.min(GN-1,n0+1);if(n===n0&&fr>.02&&n2!==n&&FR[n2]){GX.globalAlpha=fr;put(n2);GX.globalAlpha=1}}
  let ps=0,last=-1,W=0,H=0;
  const fit=()=>{if(!hero.offsetParent)return;const top=hero.getBoundingClientRect().top+scrollY;hero.style.height=Math.max(460,innerHeight-top)+'px'};
  addEventListener('resize',fit);addEventListener('hashchange',()=>setTimeout(fit,50));fit();setTimeout(fit,300);
  const size=()=>{W=stage.clientWidth;H=stage.clientHeight;last=-1};new ResizeObserver(size).observe(stage);size();
- window.HERO_AUTO=scrollY>5?1:0;
+ let seen=false;try{seen=sessionStorage.getItem('bl-intro')==='1'}catch(e){}
+ window.HERO_AUTO=(scrollY>5||seen)?1:0;
  function draw(p){
   const mob=W/H<.9;
   // 1) l'etichetta sale e svanisce, resta lo schermo nero con il testo
   const a=ss(rng(p,.04,.24)),b=ss(rng(p,.36,.56));
-  i1.style.transform=`translate3d(${mob?0:(1-a)*W*.23}px,${-a*H*.06}px,0) scale(${1-a*.18})`;i1.style.opacity=1-ss(rng(p,.04,.15));
+  i1.style.transform=`translate3d(${mob?0:(1-a)*W*.25}px,${-a*H*.06}px,0) scale(${1-a*.18})`;i1.style.opacity=1-ss(rng(p,.04,.15));
   E.f1.style.transform='none';E.f1.style.clipPath='none';E.bg.style.opacity=0;E.f1.style.background=a<1?`radial-gradient(ellipse at 50% 45%,rgba(28,28,30,${1-a}),#000 70%)`:'#000';
   const k1=ss(rng(p,.02,.14));E.t1.style.opacity=1-k1;E.t1.style.transform=`translate3d(${-k1*60}px,0,0)`;
   E.hint.style.opacity=1-ss(rng(p,0,.05));
@@ -1375,7 +1394,8 @@ const rng=(p,a,b)=>(p-a)/(b-a);
  const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  const SEQ=[[.30,2100,700],[.64,1500,300],[1,1500,0]];// [scena, durata, pausa]
  const BACK=[[.64,1300,200],[.30,1300,200],[0,1400,0]];
- let state=window.HERO_AUTO>=1?'done':'idle',ty0=null,cool=0,wl=0,gTop=false,tTop=false,used=false;if(state==='done')stage.style.touchAction='pan-y';
+ let tok=0;const skipB=$('#hxSkip'),markDone=v=>{stage.classList.toggle('hx-done',v);if(v)try{sessionStorage.setItem('bl-intro','1')}catch(e){}};
+ let state=window.HERO_AUTO>=1?'done':'idle',ty0=null,cool=0,wl=0,gTop=false,tTop=false,used=false;if(state==='done'){stage.style.touchAction='pan-y';markDone(true)}
  // se la pagina si muove comunque (barra, dito fuori dalla home) parte l'animazione e si torna in cima
  addEventListener('scroll',()=>{if(!hero.offsetParent)return;if(state==='play'&&scrollY>0)scrollTo(0,0);else if(state==='idle'&&scrollY>0&&scrollY<innerHeight*.9){scrollTo(0,0);play(1)}},{passive:true});
  const root=document.documentElement,lock=v=>{root.style.overflow=v?'hidden':'';document.body.style.overflow=v?'hidden':''};
@@ -1384,16 +1404,17 @@ const rng=(p,a,b)=>(p-a)/(b-a);
   state='play';lock(true);scrollTo(0,0);stage.style.touchAction='none';$('#hxProg').classList.add('on');
   const Q=Qx||(dir>0?SEQ:BACK),end=dir>0?1:0;
   if(reduce){window.HERO_AUTO=end;finish(end);return}
-  let i=0,from=window.HERO_AUTO,t0=performance.now(),hold=false;
-  const step=now=>{const s=Q[i];
+  const my=++tok;let i=0,from=window.HERO_AUTO,t0=performance.now(),hold=false;
+  const step=now=>{if(my!==tok)return;const s=Q[i];
    if(!hold){const k=Math.min(1,(now-t0)/s[1]);window.HERO_AUTO=from+(s[0]-from)*ease(k);if(k>=1){if(s[2]){hold=true;t0=now}else{i++;from=s[0];t0=now}}}
    else if(now-t0>=s[2]){hold=false;i++;from=s[0];t0=now}
    if(i>=Q.length){window.HERO_AUTO=end;if(then){then();return}finish(end);return}
    requestAnimationFrame(step)};
   requestAnimationFrame(step)}
- function finish(end){setTimeout(()=>$('#hxProg').classList.remove('on'),500);state=end?'done':'idle';cool=Date.now()+700;stage.style.touchAction=end?'pan-y':'none';setTimeout(()=>lock(false),350)}
+ function finish(end){markDone(!!end);setTimeout(()=>$('#hxProg').classList.remove('on'),500);state=end?'done':'idle';cool=Date.now()+700;stage.style.touchAction=end?'pan-y':'none';setTimeout(()=>lock(false),350)}
  const block=e=>{if(e.cancelable)e.preventDefault()};
  const atTop=()=>!!hero.offsetParent&&scrollY<=5;
+ skipB.addEventListener('click',e=>{e.stopPropagation();tok++;window.HERO_AUTO=1;state='play';finish(1)});
  $('#hxReplay').addEventListener('click',()=>{if(state==='play')return;play(-1,[[0,1200,0]])});
  // rotellina/trackpad: in giù dalla prima schermata = tutta l'animazione; in su dalla pagina finale (gesto iniziato in cima) = tutta all'indietro
  addEventListener('wheel',e=>{const now=Date.now();if(now-wl>250){gTop=atTop();used=false}wl=now;
@@ -1401,7 +1422,7 @@ const rng=(p,a,b)=>(p-a)/(b-a);
   if(!hero.offsetParent||now<cool){if(hero.offsetParent&&atTop()&&state==='idle')block(e);return}
   if(state==='idle'&&atTop()&&e.deltaY>0){block(e);if(!used){used=true;play(1)}return}
  },{passive:false});
- addEventListener('touchstart',e=>{ty0=e.touches[0].clientY;tTop=atTop();if((state==='play'||(state==='idle'&&atTop()))&&e.target.closest('#hero'))block(e)},{passive:false});
+ addEventListener('touchstart',e=>{ty0=e.touches[0].clientY;tTop=atTop();if((state==='play'||(state==='idle'&&atTop()))&&e.target.closest('#hero')&&!e.target.closest('button,a'))block(e)},{passive:false});
  addEventListener('touchmove',e=>{if(state==='play')return block(e);if(ty0==null||!hero.offsetParent||Date.now()<cool)return;const dy=ty0-e.touches[0].clientY;
   if(state==='idle'&&atTop()){block(e);if(dy>4){ty0=null;play(1)}return}},{passive:false});
  addEventListener('keydown',e=>{const d=[' ','PageDown','ArrowDown','Spacebar','PageUp','ArrowUp'].includes(e.key);if(!d||e.target.closest('input,textarea,select'))return;

@@ -364,6 +364,7 @@ window.BL_I18N_PAT=[
 [/^(\d+) items?( · .+)?$/,{it:m=>(m[1]==1?'1 articolo':m[1]+' articoli')+(m[2]||''),es:m=>(m[1]==1?'1 artículo':m[1]+' artículos')+(m[2]||''),de:m=>(m[1]==1?'1 Artikel':m[1]+' Artikel')+(m[2]||''),fr:m=>(m[1]==1?'1 article':m[1]+' articles')+(m[2]||'')}],
 [/^Bag, (\d+) items?$/,{it:m=>`Carrello, ${m[1]} ${m[1]==1?'articolo':'articoli'}`,es:m=>`Cesta, ${m[1]} ${m[1]==1?'artículo':'artículos'}`,de:m=>`Warenkorb, ${m[1]} Artikel`,fr:m=>`Panier, ${m[1]} ${m[1]==1?'article':'articles'}`}],
 [/^My account, (\d+) alerts?$/,{it:m=>`Area privata, ${m[1]} ${m[1]==1?'avviso':'avvisi'}`,es:m=>`Mi cuenta, ${m[1]} ${m[1]==1?'aviso':'avisos'}`,de:m=>`Mein Konto, ${m[1]} ${m[1]==1?'Hinweis':'Hinweise'}`,fr:m=>`Mon compte, ${m[1]} ${m[1]==1?'alerte':'alertes'}`}],
+[/^One size · (.+)$/,{it:(m,t)=>`Taglia unica · ${t(m[1])}`,es:(m,t)=>`Talla única · ${t(m[1])}`,de:(m,t)=>`Einheitsgröße · ${t(m[1])}`,fr:(m,t)=>`Taille unique · ${t(m[1])}`}],
 [/^Size One size · (.+)$/,{it:(m,t)=>`Taglia unica · ${t(m[1])}`,es:(m,t)=>`Talla única · ${t(m[1])}`,de:(m,t)=>`Einheitsgröße · ${t(m[1])}`,fr:(m,t)=>`Taille unique · ${t(m[1])}`}],
 [/^Size (.+) · (.+)$/,{it:(m,t)=>`Taglia ${t(m[1])} · ${t(m[2])}`,es:(m,t)=>`Talla ${t(m[1])} · ${t(m[2])}`,de:(m,t)=>`Größe ${t(m[1])} · ${t(m[2])}`,fr:(m,t)=>`Taille ${t(m[1])} · ${t(m[2])}`}],
 [/^(Excellent|Good|Fair|Like new|New|New with tags|Used) \((\d+)\/10\)$/,{it:(m,t)=>`${t(m[1])} (${m[2]}/10)`,es:(m,t)=>`${t(m[1])} (${m[2]}/10)`,de:(m,t)=>`${t(m[1])} (${m[2]}/10)`,fr:(m,t)=>`${t(m[1])} (${m[2]}/10)`}],
