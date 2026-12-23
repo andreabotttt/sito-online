@@ -264,11 +264,12 @@ nav a[aria-current=page]{color:#000;font-weight:600}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*clamp(14px,2vw,28px))/4);gap:clamp(14px,2vw,28px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>.card{scroll-snap-align:start}
+@media (hover:none),(pointer:coarse){.rail{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}}
 @media(hover:hover){.rail{cursor:grab}.rail.drag{cursor:grabbing;user-select:none}.rail.drag .card{pointer-events:none}}
 .rail>.empty{grid-column:auto;width:100%}
 .seem{display:none}
 @media(max-width:900px){.rail{grid-auto-columns:calc((100% - 2*16px)/2.6);gap:16px}}
-@media(max-width:520px){.rail{grid-auto-columns:72%;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.new .head{align-items:center}.new .head .hctl .seeall{display:none}.seem{display:inline-flex;margin-top:22px}.arws .prev{left:-2px}.arws .next{right:-2px}.arws .arw svg{width:16px;height:30px}.arw{width:42px;height:42px}}
+@media(max-width:520px){.rail{grid-auto-columns:72%;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.new .head{align-items:center}.new .head .hctl .seeall{display:none}.seem{display:inline-flex;margin-top:22px}.arws .prev{left:-2px}.arws .next{right:-2px}.arws .arw,.arws .arw:hover:not(:disabled){color:#111}.arws .arw svg{width:16px;height:30px}.arw{width:42px;height:42px}}
 .std h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.03em}
 .sample{font-size:13px;color:var(--mute);margin:8px 0 0}
 </style>
@@ -447,8 +448,8 @@ img.ph:not(.cut){mix-blend-mode:multiply;filter:brightness(1.04) contrast(1.03)}
 :root{--tile:#f5f2ec;--tileb:#e6e0d5}
 .card .img,.card .img:has(img.ph),.card .img:has(img.ph.cut),.pgal .main,.pgal .main:has(img.ph),.pgal .main:has(img.ph.cut),.line .th,.line .th:has(img.ph),.sres .th,#pd .pic,#pd .pic:has(img.ph),.fcard .fimg{background:var(--tile)!important}
 .card .img,.pgal .ptrack{border-color:var(--tileb)!important}
-.pnav{position:absolute;top:50%;translate:0 -50%;width:44px;height:64px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .25s;z-index:2}
-.ptrack.onphoto .pnav{color:#111}.pnav.l{left:2px}.pnav.r{right:2px}.pnav[disabled]{opacity:0;pointer-events:none}
+.pnav{position:absolute;top:50%;translate:0 -50%;width:44px;height:64px;border:0;background:none;color:#111;display:grid;place-items:center;cursor:pointer;transition:opacity .25s;z-index:2}
+.ptrack.onphoto .pnav{color:#111}.pnav svg path{stroke-width:1.9}.pnav.l{left:2px}.pnav.r{right:2px}.pnav[disabled]{opacity:0;pointer-events:none}
 .pbar{position:relative;height:3px;margin-top:2px}.pbar:before{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--line)}
 .pbar i{position:absolute;left:0;bottom:0;height:3px;background:var(--ink);transition:transform .5s cubic-bezier(.22,.8,.24,1)}.ptrack.drag+.pbar i{transition:none}
 .pinfo{position:sticky;top:84px}
@@ -853,7 +854,7 @@ const $=s=>document.querySelector(s);
 /* ---------- scontorno automatico: lo sfondo chiaro della foto diventa trasparente ----------
    Lavora in un "worker" (fuori dalla pagina, così lo scorrimento resta fluido), solo per le foto vicine
    allo schermo, una alla volta, e tiene i risultati in memoria: alla visita dopo è immediato. */
-function makeCut(im,mkc){const IW=im.naturalWidth||im.width,IH=im.naturalHeight||im.height,M=900,k=Math.min(1,M/Math.max(IW,IH)),w=Math.max(1,Math.round(IW*k)),h=Math.max(1,Math.round(IH*k));
+function makeCut(im,mkc,holes){const IW=im.naturalWidth||im.width,IH=im.naturalHeight||im.height,M=900,k=Math.min(1,M/Math.max(IW,IH)),w=Math.max(1,Math.round(IW*k)),h=Math.max(1,Math.round(IH*k));
  const c=mkc(w,h);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
  const D=x.getImageData(0,0,w,h),d=D.data,n=w*h,bd=[];
  for(let i=0;i<w;i++){bd.push(i,(h-1)*w+i)}for(let j=1;j<h-1;j++){bd.push(j*w,j*w+w-1)}
@@ -861,15 +862,21 @@ function makeCut(im,mkc){const IW=im.naturalWidth||im.width,IH=im.naturalHeight|
  if(BL<185||Math.max(R,G,B)-Math.min(R,G,B)>28)return null; // non è un fondo chiaro
  const dist=new Uint8Array(n);for(let p=0;p<n;p++){const q=p*4;dist[p]=Math.min(255,Math.max(Math.abs(d[q]-R),Math.abs(d[q+1]-G),Math.abs(d[q+2]-B)))}
  if(bd.filter(p=>dist[p]<26).length<bd.length*.75)return null; // bordo non uniforme: meglio non toccare
- const T=30,reg=new Uint8Array(n),st=new Int32Array(n);let sp=0;
+ // bordi: dove la luminosità cambia di colpo (il contorno di una scatola chiara, una cucitura) il fondo non può passare
+ const L=new Float32Array(n);for(let p=0;p<n;p++){const q=p*4;L[p]=(d[q]*.3+d[q+1]*.59+d[q+2]*.11)}
+ const Ls=new Float32Array(n);for(let y=1;y<h-1;y++)for(let x0=1;x0<w-1;x0++){const p=y*w+x0;Ls[p]=(L[p]*4+L[p-1]+L[p+1]+L[p-w]+L[p+w])/8}
+ const edge=new Uint8Array(n);for(let y=2;y<h-2;y++)for(let x0=2;x0<w-2;x0++){const p=y*w+x0;if(Math.max(Math.abs(Ls[p+1]-Ls[p-1]),Math.abs(Ls[p+w]-Ls[p-w]))>11)edge[p]=1}
+ const T=30,reg=new Uint8Array(n),st=new Int32Array(n);let sp=0;const ok=q=>!reg[q]&&dist[q]<T&&!edge[q];
  for(const p of bd)if(!reg[p]&&dist[p]<T){reg[p]=1;st[sp++]=p}
  while(sp){const p=st[--sp],px=p%w;
-  if(px>0&&!reg[p-1]&&dist[p-1]<T){reg[p-1]=1;st[sp++]=p-1}
-  if(px<w-1&&!reg[p+1]&&dist[p+1]<T){reg[p+1]=1;st[sp++]=p+1}
-  if(p>=w&&!reg[p-w]&&dist[p-w]<T){reg[p-w]=1;st[sp++]=p-w}
-  if(p<n-w&&!reg[p+w]&&dist[p+w]<T){reg[p+w]=1;st[sp++]=p+w}}
+  if(px>0&&ok(p-1)){reg[p-1]=1;st[sp++]=p-1}
+  if(px<w-1&&ok(p+1)){reg[p+1]=1;st[sp++]=p+1}
+  if(p>=w&&ok(p-w)){reg[p-w]=1;st[sp++]=p-w}
+  if(p<n-w&&ok(p+w)){reg[p+w]=1;st[sp++]=p+w}}
+ // il velo di bordo rimasto (1-2 px dove c'era un "bordo" solo per rumore) torna fondo se attaccato al fondo e quasi uguale
+ for(let it=0;it<2;it++)for(let p=w;p<n-w;p++){if(reg[p]||dist[p]>=12)continue;const px=p%w;if((px>0&&reg[p-1])||(px<w-1&&reg[p+1])||reg[p-w]||reg[p+w])reg[p]=1}
  // buchi chiusi grandi dello stesso colore del fondo (es. tra braccio e corpo)
- {const seen=new Uint8Array(n),comp=new Int32Array(n),minA=n*.0015;for(let s0=0;s0<n;s0++){if(reg[s0]||seen[s0]||dist[s0]>=8)continue;let sp2=0,cn=0;st[sp2++]=s0;seen[s0]=1;
+ if(holes){const seen=new Uint8Array(n),comp=new Int32Array(n),minA=n*.0015;for(let s0=0;s0<n;s0++){if(reg[s0]||seen[s0]||dist[s0]>=8)continue;let sp2=0,cn=0;st[sp2++]=s0;seen[s0]=1;
   while(sp2){const p=st[--sp2],px=p%w;comp[cn++]=p;for(const q of [px>0?p-1:-1,px<w-1?p+1:-1,p-w,p+w])if(q>=0&&q<n&&!seen[q]&&!reg[q]&&dist[q]<8){seen[q]=1;st[sp2++]=q}}
   if(cn>minA)for(let k2=0;k2<cn;k2++)reg[comp[k2]]=1}}
  // bordo del pezzo (2 px): toglie l'alone chiaro mescolato con il fondo
@@ -881,23 +888,24 @@ function makeCut(im,mkc){const IW=im.naturalWidth||im.width,IH=im.naturalHeight|
  x.putImageData(D,0,0);
  return c.convertToBlob?c.convertToBlob({type:'image/webp',quality:.92}):new Promise(res=>c.toBlob(res,'image/webp',.92))}
 var CUTS=new Map(),CUTQ=[],CUTBUSY=false,CUTW=null,CUTCB=new Map(),CUTN=0;
-const CUTCACHE='bl-cut-v2';
+const CUTCACHE='bl-cut-v3';try{caches.delete('bl-cut-v2')}catch(e){}
 try{if(window.OffscreenCanvas&&window.Worker){const src=makeCut.toString()+`
-self.onmessage=async e=>{const {id,url}=e.data;let out=null;try{const r=await fetch(url,{mode:'cors'});if(r.ok){const bmp=await createImageBitmap(await r.blob());out=await makeCut(bmp,(w,h)=>new OffscreenCanvas(w,h))}}catch(err){}self.postMessage({id,blob:out})}`;
+self.onmessage=async e=>{const {id,url,holes}=e.data;let out=null;try{const r=await fetch(url,{mode:'cors'});if(r.ok){const bmp=await createImageBitmap(await r.blob());out=await makeCut(bmp,(w,h)=>new OffscreenCanvas(w,h),holes)}}catch(err){}self.postMessage({id,blob:out})}`;
  CUTW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))
  CUTW.onmessage=e=>{const f=CUTCB.get(e.data.id);CUTCB.delete(e.data.id);f&&f(e.data.blob)}}}catch(e){CUTW=null}
-function cutWorker(url){return new Promise(res=>{const id=++CUTN;CUTCB.set(id,res);CUTW.postMessage({id,url})})}
-function cutMain(url){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const go=()=>{try{Promise.resolve(makeCut(im,(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c})).then(res,()=>res(null))}catch(e){res(null)}};(window.requestIdleCallback||setTimeout)(go,{timeout:1500})};im.onerror=()=>res(null);im.src=url})}
-async function cutBlob(url){
- let cache=null;try{cache=await caches.open(CUTCACHE);const hit=await cache.match(url);if(hit){const b=await hit.blob();return b.size?b:null}}catch(e){}
- const b=CUTW?await cutWorker(url):await cutMain(url);
- try{cache&&await cache.put(url,new Response(b||new Blob([]),{headers:{'Content-Type':b?b.type:'application/octet-stream'}}))}catch(e){}
+function cutWorker(url,holes){return new Promise(res=>{const id=++CUTN;CUTCB.set(id,res);CUTW.postMessage({id,url,holes})})}
+function cutMain(url,holes){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const go=()=>{try{Promise.resolve(makeCut(im,(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},holes)).then(res,()=>res(null))}catch(e){res(null)}};(window.requestIdleCallback||setTimeout)(go,{timeout:1500})};im.onerror=()=>res(null);im.src=url})}
+async function cutBlob(url,holes){
+ let cache=null;const key=url+(url.includes('?')?'&':'?')+'bl-h='+(holes?1:0);try{cache=await caches.open(CUTCACHE);const hit=await cache.match(key);if(hit){const b=await hit.blob();return b.size?b:null}}catch(e){}
+ const b=CUTW?await cutWorker(url,holes):await cutMain(url,holes);
+ try{cache&&await cache.put(key,new Response(b||new Blob([]),{headers:{'Content-Type':b?b.type:'application/octet-stream'}}))}catch(e){}
  return b}
-function pumpCut(){if(CUTBUSY||!CUTQ.length)return;CUTBUSY=true;const [u,done]=CUTQ.shift();cutBlob(u).then(b=>{done(b?URL.createObjectURL(b):null);CUTBUSY=false;pumpCut()},()=>{done(null);CUTBUSY=false;pumpCut()})}
-function cutURL(u){if(!CUTS.has(u))CUTS.set(u,new Promise(res=>{CUTQ.push([u,res]);pumpCut()}));return CUTS.get(u)}
+function pumpCut(){if(CUTBUSY||!CUTQ.length)return;CUTBUSY=true;const [u,done,ho]=CUTQ.shift();cutBlob(u,ho).then(b=>{done(b?URL.createObjectURL(b):null);CUTBUSY=false;pumpCut()},()=>{done(null);CUTBUSY=false;pumpCut()})}
+function cutURL(u,ho){const k=u+'|'+(ho?1:0);if(!CUTS.has(k))CUTS.set(k,new Promise(res=>{CUTQ.push([u,res,ho]);pumpCut()}));return CUTS.get(k)}
 function cutout(img){const u=img.currentSrc||img.src;if(!u||img.dataset.cut||u.startsWith('blob:'))return;img.dataset.cut='1';
  if(/_cut\.(png|webp)(\?|$)/i.test(u)){img.classList.add('cut');return} // già scontornata dal gestionale
- cutURL(u).then(b=>{if(b&&img.isConnected){img.src=b;img.classList.add('cut')}})}
+ /* i buchi chiusi chiari (tra braccio e corpo) si tolgono solo nei vestiti: in scarpe e borse sono la scatola o la carta */
+ cutURL(u,(img.dataset.k||'')==='abbigliamento').then(b=>{if(b&&img.isConnected){img.src=b;img.classList.add('cut')}})}
 // scontorna solo le foto che stanno per entrare nello schermo
 const cutIO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cutIO.unobserve(e.target);cutout(e.target)}}),{rootMargin:'600px 0px 600px 0px'}):null;
 new MutationObserver(()=>document.querySelectorAll('img.ph:not([data-cw]):not(.nocut)').forEach(im=>{im.dataset.cw='1';im.decoding='async';
@@ -908,7 +916,7 @@ const eur=n=>'€'+n.toLocaleString('en-GB');
 const COND={ottime:'Excellent',ottimo:'Excellent',ottima:'Excellent',buone:'Good',buono:'Good',buona:'Good',discrete:'Fair',discreto:'Fair',discreta:'Fair','come nuova':'Like new','come nuovo':'Like new',nuovo:'New',nuova:'New','nuovo con cartellino':'New with tags','nuova con cartellino':'New with tags',usato:'Used',usata:'Used'};const condEN=v=>COND[String(v||'').trim().toLowerCase()]||v;
 let cat='tutto',cart=[];
 try{cart=JSON.parse(localStorage.getItem('bl-cart')||'[]').map(String).filter(id=>P.some(p=>p.id===id&&!p.sold))}catch(e){}
-const pic=p=>p.photo?`<img class="ph" src="${esc(p.photo)}" alt="${p.brand} ${p.name}" loading="lazy">`:art(p.t,p.c);
+const pic=p=>p.photo?`<img class="ph" data-k="${esc(p.cat||'')}" src="${esc(p.photo)}" alt="${p.brand} ${p.name}" loading="lazy">`:art(p.t,p.c);
 const card=p=>`<button class="card ${p.sold?'sold':''}" data-id="${p.id}"><div class="img">${pic(p)}${p.sold?'<span class="badge">Sold</span>':''}</div><div class="meta"><span class="brand">${p.brand}</span><span class="name">${p.name}</span><span class="price">${eur(p.price)}</span><span class="size">${/^(unica|one size|taglia unica)$/i.test(p.size)?'One size':'Size '+p.size} · ${condEN(p.cond)}</span></div></button>`;
 const grid=$('#grid'),q=$('#q'),fbar=$('#fbar');let SORT='new';
 const SIZES={abbigliamento:['XS','S','M','L','XL'],scarpe:Array.from({length:14},(_,i)=>String(35+i))};let sz='';
@@ -955,6 +963,8 @@ function render(){
 function makeRail(r){
  const w=r.parentNode,arws=w.querySelector('.arws'),prev=w.querySelector('.prev'),next=w.querySelector('.next');
  let hold=0,hover=false,seen=false,pos=0,T=0,last=-1,drag=null,V=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* su telefono e tablet niente scorrimento automatico né giro infinito: su iPhone spostare la fila via codice mentre il dito la sta facendo scorrere crea scatti, foto sovrapposte e riquadri vuoti */
+ const TOUCH=matchMedia('(hover: none), (pointer: coarse)').matches;
  const holdFor=ms=>{hold=Date.now()+ms},gap=()=>parseFloat(getComputedStyle(r).columnGap)||0;
  const step=()=>{const c=r.querySelector('.card');if(!c)return r.clientWidth;const g=gap();return Math.max(1,Math.floor((r.clientWidth+g)/(c.offsetWidth+g)))*(c.offsetWidth+g)};
  const half=()=>{if(r.dataset.loop!=='1')return 0;const c=r.querySelectorAll('.card'),n=c.length/2;return c[n]?c[n].offsetLeft-c[0].offsetLeft:0};
@@ -972,7 +982,7 @@ function makeRail(r){
  r.addEventListener('dragstart',e=>e.preventDefault());
  new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(r);
  addEventListener('resize',()=>{ay();ui()});if(window.ResizeObserver)new ResizeObserver(()=>{ay();ui()}).observe(r);
- (function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-(T||t))/1000);T=t;
+ if(!TOUCH)(function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-(T||t))/1000);T=t;
   if(RM||document.hidden||!seen||hover||!r.offsetParent){pos=r.scrollLeft;V=0;return}
   if(last>=0&&Math.abs(r.scrollLeft-last)>1.5)holdFor(900);
   if(drag||Date.now()<hold){pos=r.scrollLeft;last=-1;V=0;return}
@@ -981,8 +991,8 @@ function makeRail(r){
   if(hf){if(pos>=hf)pos-=hf}else if(pos>=max){pos=max;holdFor(3000);setTimeout(()=>{r.scrollTo({left:0,behavior:'smooth'});pos=0},2500)}
   r.scrollLeft=pos;last=r.scrollLeft})(0);
  return{fill(L,empty){const h=L.map(card).join('');
-  r.innerHTML=(h+(L.length>4?h.replace(/<button class="card/g,'<button aria-hidden="true" tabindex="-1" class="card'):''))||`<p class="empty">${empty}</p>`;
-  r.dataset.loop=L.length>4?'1':'';r.scrollLeft=0;pos=0;last=-1;ay();ui()}};
+  const LOOP=!TOUCH&&L.length>4;r.innerHTML=(h+(LOOP?h.replace(/<button class="card/g,'<button aria-hidden="true" tabindex="-1" class="card'):''))||`<p class="empty">${empty}</p>`;
+  r.dataset.loop=LOOP?'1':'';r.scrollLeft=0;pos=0;last=-1;ay();ui()}};
 }
 const homeRail=makeRail($('#latest'));
 function latest(){homeRail.fill(P.filter(p=>!p.sold).sort((a,b)=>b.ord-a.ord).slice(0,12),'New arrivals coming soon.')}
@@ -999,7 +1009,7 @@ const moreRail=makeRail($('#more'));
 function productPage(id){const p=P.find(x=>x.id===id),box=$('#ppBody');
  if(!p){box.innerHTML=`<p class="empty" style="grid-column:1/-1">${P.length?'This piece is no longer available.':'Loading…'}</p>`;moreRail.fill(P.filter(x=>!x.sold).slice(0,12),'');return null}
  const ph=(p.photos&&p.photos.length?p.photos:[p.photo]).filter(Boolean),inCart=cart.includes(id);
- const big=(u,k)=>u?`<img class="ph${k?' nocut':''}" src="${esc(u)}" alt="${p.brand} ${p.name}${k?`, photo ${k+1}`:''}">`:art(p.t,p.c);
+ const big=(u,k)=>u?`<img class="ph${k?' nocut':''}" data-k="${esc(p.cat||'')}" src="${esc(u)}" alt="${p.brand} ${p.name}${k?`, photo ${k+1}`:''}">`:art(p.t,p.c);
  const many=ph.length>1,fav=FAV.has(id);
  const facts=[['Size',p.size],['Season',p.season],['Condition',p.cond&&(p.score?`${condEN(p.cond)} (${p.score}/10)`:condEN(p.cond))],['Original box',p.box],['Composition',p.comp]].filter(f=>f[1]);
  const meas=p.m&&Object.keys(p.m).length?`<table><thead><tr><th>Measurement (laid flat)</th><th>cm</th></tr></thead><tbody>${Object.entries(p.m).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>`:'';
